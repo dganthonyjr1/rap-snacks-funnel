@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Face. Your Flavor. Your Bag. — Rap Snacks Artist Submissions (Working Sample)</title>
+<meta name="description" content="Working sample built for Rap Snacks by Sudden Impact Agency. Talk to Nova, the live AI submissions host, and pitch to get your face and flavor on the bag.">
+<style>
+  :root{
+    --black:#0a0a0a; --panel:#141414; --panel2:#1c1c1c;
+    --yellow:#ffd21f; --red:#e8322a; --white:#ffffff; --grey:#b9b9b9;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--black);color:var(--white);font-family:'Segoe UI',Arial,Helvetica,sans-serif;line-height:1.45;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px 56px;}
+  /* top bar */
+  .topbar{display:flex;align-items:center;gap:12px;padding:16px 0 6px;}
+  .topbar img{width:44px;height:44px;object-fit:contain;}
+  .topbar .sample{font-size:12.5px;color:var(--grey);letter-spacing:.04em;text-transform:uppercase;}
+  .topbar .sample strong{color:var(--white);}
+  /* hero */
+  .hero{text-align:center;padding:26px 0 8px;}
+  .kicker{display:inline-block;background:var(--red);color:#fff;font-weight:800;letter-spacing:.14em;font-size:12px;padding:6px 14px;border-radius:999px;text-transform:uppercase;}
+  h1{font-family:Impact,'Arial Black','Segoe UI',sans-serif;font-size:clamp(44px,11vw,84px);line-height:.98;letter-spacing:.01em;text-transform:uppercase;margin:18px 0 6px;}
+  h1 .y{color:var(--yellow);} h1 .r{color:var(--red);}
+  .sub{max-width:620px;margin:10px auto 0;color:#e8e8e8;font-size:clamp(16px,4.4vw,19px);}
+  .sub strong{color:var(--yellow);}
+  /* agent */
+  .agent-card{background:var(--panel);border:2px solid var(--yellow);border-radius:18px;padding:14px;margin:28px 0 6px;box-shadow:0 0 0 4px rgba(255,210,31,.12), 0 18px 40px rgba(0,0,0,.55);}
+  .agent-head{display:flex;align-items:center;gap:10px;padding:2px 4px 12px;}
+  .dot{width:11px;height:11px;border-radius:50%;background:#37d67a;box-shadow:0 0 10px #37d67a;flex:none;}
+  .agent-head .t{font-weight:800;font-size:17px;}
+  .agent-head .s{color:var(--grey);font-size:13px;}
+  anam-agent{display:block;width:100%;height:520px;border-radius:12px;overflow:hidden;background:#000;}
+  @media (max-width:560px){ anam-agent{height:480px;} }
+  .agent-note{text-align:center;color:var(--grey);font-size:13px;margin-top:10px;}
+  .agent-note strong{color:#fff;}
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 4px;}
+  @media (max-width:640px){ .steps{grid-template-columns:1fr;} }
+  .step{background:var(--panel2);border-radius:14px;padding:16px;border-top:4px solid var(--red);}
+  .step .n{font-family:Impact,'Arial Black',sans-serif;font-size:26px;color:var(--yellow);}
+  .step .h{font-weight:800;margin:4px 0 4px;font-size:16px;}
+  .step p{color:var(--grey);font-size:14px;}
+  /* biz strip */
+  .biz{margin:26px 0 0;background:linear-gradient(90deg,rgba(232,50,42,.16),rgba(255,210,31,.12));border:1px solid rgba(255,210,31,.35);border-radius:14px;padding:16px 18px;font-size:15px;}
+  .biz strong{color:var(--yellow);}
+  /* form */
+  .form-card{background:var(--panel);border-radius:18px;padding:22px 18px;margin-top:30px;border:1px solid #2a2a2a;}
+  .form-card h2{font-family:Impact,'Arial Black',sans-serif;text-transform:uppercase;font-size:clamp(26px,6vw,34px);letter-spacing:.02em;}
+  .form-card h2 span{color:var(--yellow);}
+  .form-card .fp{color:var(--grey);font-size:14.5px;margin:6px 0 16px;}
+  .toggle{display:flex;gap:8px;margin-bottom:18px;}
+  .toggle button{flex:1;padding:12px;border-radius:10px;border:2px solid #333;background:#0f0f0f;color:#fff;font-weight:800;font-size:15px;cursor:pointer;}
+  .toggle button.on{border-color:var(--yellow);background:rgba(255,210,31,.12);color:var(--yellow);}
+  label{display:block;font-size:13px;font-weight:700;letter-spacing:.03em;margin:14px 0 5px;color:#e8e8e8;}
+  label i{color:var(--red);font-style:normal;}
+  input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#0f0f0f;color:#fff;font-size:16px;font-family:inherit;}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--yellow);border-color:var(--yellow);}
+  textarea{min-height:96px;resize:vertical;}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  @media (max-width:560px){ .row{grid-template-columns:1fr;} }
+  .submit{width:100%;margin-top:22px;background:var(--yellow);color:#000;border:none;font-weight:900;font-size:18px;letter-spacing:.03em;padding:15px;border-radius:12px;cursor:pointer;text-transform:uppercase;}
+  .submit:active{transform:scale(.99);}
+  .fineprint{color:#8a8a8a;font-size:12.5px;margin-top:12px;text-align:center;}
+  .confirm{display:none;background:#0f2417;border:1px solid #37d67a;border-radius:14px;padding:20px;margin-top:22px;}
+  .confirm h3{color:#37d67a;font-size:20px;margin-bottom:6px;}
+  .confirm p{font-size:14.5px;color:#e8e8e8;}
+  .confirm .ref{font-weight:900;color:var(--yellow);letter-spacing:.05em;}
+  .confirm a.send{display:inline-block;margin-top:14px;background:var(--yellow);color:#000;font-weight:900;text-decoration:none;padding:12px 18px;border-radius:10px;}
+  .confirm pre{white-space:pre-wrap;background:#0a0a0a;border:1px solid #2a2a2a;border-radius:10px;padding:12px;margin-top:12px;font-size:13px;color:#d8d8d8;max-height:240px;overflow:auto;}
+  /* footer */
+  footer{margin-top:40px;text-align:center;color:#8a8a8a;font-size:13px;}
+  footer img{width:54px;height:54px;object-fit:contain;margin-bottom:8px;}
+  footer .call{color:#e8e8e8;font-size:14px;margin-top:6px;}
+  footer .call strong{color:var(--yellow);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <img src="sia-logo-main.png" alt="Sudden Impact Agency logo">
+    <div class="sample">Working sample built for <strong>Rap Snacks</strong> by <strong>Sudden Impact Agency</strong></div>
+  </div>
+
+  <section class="hero">
+    <span class="kicker">Artist Submissions Are Open</span>
+    <h1>Your <span class="y">Face.</span><br>Your <span class="r">Flavor.</span><br>Your Bag.</h1>
+    <p class="sub">Rap Snacks puts artists on the bag. This is where you pitch it. <strong>Talk to Nova</strong>, the live submissions host. She asks the questions, takes your info, and real submissions reach the team.</p>
+  </section>
+
+  <section class="agent-card" id="talk">
+    <div class="agent-head">
+      <span class="dot"></span>
+      <div>
+        <div class="t">Nova is live. Tap her and talk.</div>
+        <div class="s">Voice or type. She interviews you like a real submissions desk.</div>
+      </div>
+    </div>
+    <anam-agent agent-id="7e35da78-5fe7-4612-91f4-1f357e4a03a8" layout="inline"></anam-agent>
+    <p class="agent-note">Have your <strong>stage name, city, phone, email, socials and music links</strong> ready. Nova collects all of it before your submission counts.</p>
+  </section>
+
+  <section class="steps">
+    <div class="step"><div class="n">1</div><div class="h">Talk to Nova</div><p>Tap the screen above and pitch out loud, the way you would to a real person at the label.</p></div>
+    <div class="step"><div class="n">2</div><div class="h">Answer for real</div><p>Your numbers, your links, your city, and why your face belongs on that bag. No shortcuts.</p></div>
+    <div class="step"><div class="n">3</div><div class="h">Reach the team</div><p>Complete submissions get reviewed. If it fits, the team reaches out on the info you gave.</p></div>
+  </section>
+
+  <div class="biz"><strong>Store owner or distributor?</strong> Nova takes that too. Tell her you run a store or move product and she will take your business name, location and contact for a sales conversation. The form below has a business option as well.</div>
+
+  <section class="form-card" id="form">
+    <h2>Prefer to type it? <span>Send the form.</span></h2>
+    <p class="fp">Same questions Nova asks, in writing. Fill it all in. Half a submission does not count.</p>
+
+    <div class="toggle">
+      <button type="button" id="tgArtist" class="on">I am an artist</button>
+      <button type="button" id="tgBiz">Store / distributor</button>
+    </div>
+
+    <form id="intake" novalidate>
+      <!-- ARTIST FIELDS -->
+      <div id="artistFields">
+        <div class="row">
+          <div><label>Stage name <i>*</i></label><input name="stage_name" autocomplete="off"></div>
+          <div><label>Real name <i>*</i></label><input name="real_name" autocomplete="name"></div>
+        </div>
+        <div class="row">
+          <div><label>City <i>*</i></label><input name="city" autocomplete="address-level2"></div>
+          <div><label>Phone <i>*</i></label><input name="phone" type="tel" autocomplete="tel"></div>
+        </div>
+        <label>Email <i>*</i></label><input name="email" type="email" autocomplete="email">
+        <div class="row">
+          <div><label>Instagram handle</label><input name="ig_handle" placeholder="@yourhandle"></div>
+          <div><label>Instagram followers</label><input name="ig_followers" inputmode="numeric" placeholder="e.g. 25000"></div>
+        </div>
+        <div class="row">
+          <div><label>TikTok handle</label><input name="tt_handle" placeholder="@yourhandle"></div>
+          <div><label>TikTok followers</label><input name="tt_followers" inputmode="numeric" placeholder="e.g. 80000"></div>
+        </div>
+        <label>Other socials (YouTube, X, Twitch, with followers)</label><input name="other_socials">
+        <label>Music links (Spotify, Apple Music, YouTube, SoundCloud) <i>*</i></label><textarea name="music_links" placeholder="Paste your links, one per line"></textarea>
+        <label>Why you? Why does your face belong on the bag? <i>*</i></label><textarea name="why_you" placeholder="Your city, your fans, your story. What happens when your people see you on that bag?"></textarea>
+      </div>
+
+      <!-- BUSINESS FIELDS -->
+      <div id="bizFields" style="display:none;">
+        <div class="row">
+          <div><label>Business name <i>*</i></label><input name="biz_name" autocomplete="organization"></div>
+          <div><label>Location (city, state) <i>*</i></label><input name="biz_location"></div>
+        </div>
+        <div class="row">
+          <div><label>Your name <i>*</i></label><input name="biz_contact" autocomplete="name"></div>
+          <div><label>Phone <i>*</i></label><input name="biz_phone" type="tel" autocomplete="tel"></div>
+        </div>
+        <label>Email <i>*</i></label><input name="biz_email" type="email" autocomplete="email">
+        <label>What do you need?</label>
+        <select name="biz_need">
+          <option>Stock Rap Snacks in my store</option>
+          <option>Restock / reorder</option>
+          <option>Distribution conversation</option>
+          <option>Something else</option>
+        </select>
+        <label>Anything else the sales team should know?</label><textarea name="biz_notes"></textarea>
+      </div>
+
+      <button class="submit" type="submit">Send my submission</button>
+      <p class="fineprint">Demo form: sending opens your email app with your submission addressed to Sudden Impact Agency, the team running this sample, so nothing gets lost.</p>
+    </form>
+
+    <div class="confirm" id="confirm">
+      <h3>You are in.</h3>
+      <p>Your submission reference is <span class="ref" id="refCode"></span>. One last step: tap the button below to send it to the team from your email. If it fits, the team reaches out on the contact info you gave.</p>
+      <a class="send" id="mailtoBtn" href="#">Send it to the team</a>
+      <pre id="summary"></pre>
+    </div>
+  </section>
+
+  <footer>
+    <img src="sia-logo-main.png" alt="Sudden Impact Agency logo">
+    <div>Working sample built for Rap Snacks by Sudden Impact Agency. This is a demonstration page, not an official Rap Snacks website.</div>
+    <div class="call">Want a system like this answering for your business? Call Michelle at <strong>(302) 618-3977</strong></div>
+  </footer>
+
+</div>
+
+<script src="https://unpkg.com/@anam-ai/agent-widget"></script>
+<script>
+  var mode = 'artist';
+  var tgA = document.getElementById('tgArtist'), tgB = document.getElementById('tgBiz');
+  var aF = document.getElementById('artistFields'), bF = document.getElementById('bizFields');
+  function setMode(m){
+    mode = m;
+    tgA.classList.toggle('on', m === 'artist');
+    tgB.classList.toggle('on', m === 'biz');
+    aF.style.display = m === 'artist' ? '' : 'none';
+    bF.style.display = m === 'biz' ? '' : 'none';
+  }
+  tgA.addEventListener('click', function(){ setMode('artist'); });
+  tgB.addEventListener('click', function(){ setMode('biz'); });
+
+  document.getElementById('intake').addEventListener('submit', function(e){
+    e.preventDefault();
+    var f = e.target, v = function(n){ return (f.elements[n] && f.elements[n].value || '').trim(); };
+    var lines = [], missing = [];
+    function req(label, val){ if(!val){ missing.push(label); } lines.push(label + ': ' + (val || '-')); }
+    if(mode === 'artist'){
+      lines.push('TYPE: Artist submission');
+      req('Stage name', v('stage_name')); req('Real name', v('real_name'));
+      req('City', v('city')); req('Phone', v('phone')); req('Email', v('email'));
+      lines.push('Instagram: ' + (v('ig_handle') || '-') + ' (' + (v('ig_followers') || '0') + ' followers)');
+      lines.push('TikTok: ' + (v('tt_handle') || '-') + ' (' + (v('tt_followers') || '0') + ' followers)');
+      lines.push('Other socials: ' + (v('other_socials') || '-'));
+      req('Music links', v('music_links')); req('Why you', v('why_you'));
+    } else {
+      lines.push('TYPE: Store / distributor inquiry');
+      req('Business name', v('biz_name')); req('Location', v('biz_location'));
+      req('Contact name', v('biz_contact')); req('Phone', v('biz_phone')); req('Email', v('biz_email'));
+      lines.push('Need: ' + v('biz_need'));
+      lines.push('Notes: ' + (v('biz_notes') || '-'));
+    }
+    if(missing.length){
+      alert('A few required pieces are missing: ' + missing.join(', ') + '. Nova would not let that slide either. Fill them in and send again.');
+      return;
+    }
+    var phone = mode === 'artist' ? v('phone') : v('biz_phone');
+    var digits = phone.replace(/\D/g, '');
+    var ref = 'RSN-' + (digits.slice(-6) || Math.floor(100000 + Math.random()*900000));
+    var body = lines.join('\n');
+    try { localStorage.setItem('rsn_' + ref, body); } catch(err){}
+    document.getElementById('refCode').textContent = ref;
+    document.getElementById('summary').textContent = body;
+    var btn = document.getElementById('mailtoBtn');
+    btn.href = 'mailto:don@suddenimpactagency.io?subject=' + encodeURIComponent('Rap Snacks demo submission ' + ref) + '&body=' + encodeURIComponent(body + '\n\nReference: ' + ref);
+    var c = document.getElementById('confirm');
+    c.style.display = 'block';
+    c.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+</script>
+</body>
+</html>
