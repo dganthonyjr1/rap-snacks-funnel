@@ -12,12 +12,16 @@
  *   3. an opportunity in the SIA Prospecting pipeline at "New Prospect",
  *      named for the artist / business
  *
- * After a successful save it also sends the visitor a confirmation email
- * and a confirmation text through the HighLevel conversations API
- * (POST /conversations/messages). Messaging is a follow-on, never a
- * blocker: a failed send never fails the save. The outcome rides back in
- * the resolved value as notify: { email, sms } with "sent" | "failed" |
- * "skipped" (skipped = the contact has no address for that channel).
+ * After a successful save it also sends the visitor a themed
+ * confirmation email in Rap Snacks' own brand colors through the
+ * HighLevel conversations API (POST /conversations/messages). SMS
+ * confirmations are OFF — Don's call, 2026-12-30 (see
+ * SMS_CONFIRMATIONS_ENABLED below): the save flow never attempts a
+ * text, and notify.sms always reports "skipped". Messaging is a
+ * follow-on, never a blocker: a failed send never fails the save.
+ * The outcome rides back in the resolved value as notify:
+ * { email, sms } with "sent" | "failed" | "skipped" (skipped = the
+ * channel is off, or the contact has no address for it).
  *
  * Credentials come from environment variables ONLY — never hardcode a key:
  *   GHL_PRIVATE_TOKEN  Private Integration token for the Partner location
@@ -39,8 +43,8 @@ const FIRST_STAGE_ID = 'c5553071-3508-4b51-a987-8987b7ecb814'; // "New Prospect"
 const TAG = 'rap-snacks-demo';
 const SOURCE = 'Rap Snacks demo funnel';
 
-// Featured snack image carried by the confirmation email and text, so
-// both stand out. Rap Snacks' homepage hero leads with a merch /
+// Featured snack image carried by the confirmation email, so it
+// stands out. Rap Snacks' homepage hero leads with a merch /
 // gift-basket drop rather than a single snack, and their newest artist
 // drop (Meek Mill "Dreams & Nightmares" All In Hot Ranch, Dec 18, 2026)
 // is not sold in their Shopify store, so this is the newest product
@@ -50,6 +54,14 @@ const SOURCE = 'Rap Snacks demo funnel';
 // type) on 2026-12-30.
 const FEATURED_SNACK_NAME = 'Rap Snacks Big Back Honey Buns Box (6-pack)';
 const FEATURED_SNACK_IMAGE_URL = 'https://cdn.shopify.com/s/files/1/0024/2837/1017/files/5_eaa6023f-5806-42d8-a89f-9bd999d2c9a0.png?v=1793042656';
+
+// SMS confirmations are OFF — Don's call, 2026-12-30. The wow is the
+// themed email below; the email itself tells the reader this same
+// confirmation can also arrive by text the moment the conversation
+// ends, and it just needs to be switched on. While this is false the
+// save flow never attempts an SMS and notify.sms reports "skipped".
+// Flip it to true to re-enable the text send in sendConfirmations().
+const SMS_CONFIRMATIONS_ENABLED = false;
 
 function s(v) {
   return typeof v === 'string' ? v.trim() : v == null ? '' : String(v).trim();
@@ -91,40 +103,89 @@ function escapeHtml(v) {
 }
 
 /**
- * Sends the visitor their confirmation email and text through the
- * HighLevel conversations API. Both carry Rap Snacks' featured snack
- * image (FEATURED_SNACK_IMAGE_URL): the email shows it at the top of
- * the HTML body, and the text sends it as an MMS attachment (the
- * send-a-new-message operation accepts an attachments array of URLs
- * on an SMS send). Follow-on only: each channel is attempted
- * independently, failures are swallowed into a status word, and this
- * function never throws. A channel with no address on the contact is
- * "skipped" without any API call.
+ * Sends the visitor their confirmation email through the HighLevel
+ * conversations API: a fully themed HTML email in Rap Snacks' own
+ * brand, matching the funnel page — black background (#050505), dark
+ * panels (#151718 / #1a1c20), their amber-to-gold gradient (#dd8a0d
+ * → #e8c100) on the header band and the reference pill, a thin red
+ * accent strip (#d20000), light text (#e8e9eb), and the featured
+ * snack image (FEATURED_SNACK_IMAGE_URL) prominent under the header.
+ * Table-based layout, inline styles only, so email clients render it
+ * as built.
  *
- * Returns { email: "sent"|"failed"|"skipped", sms: same }.
+ * Timing: Nova calls her save tool at her closing step, so on the
+ * voice path this email fires as the conversation ends — inside the
+ * one-minute window with room to spare. The form path fires right
+ * after the submit saves. No separate timing mechanism is needed.
+ *
+ * SMS is OFF (SMS_CONFIRMATIONS_ENABLED): no text is attempted, and
+ * the sms status reports "skipped". The email's closing line tells
+ * the reader the same confirmation can also arrive by text the
+ * moment the conversation ends — it just needs to be switched on.
+ *
+ * Follow-on only: this function never throws. The email is "sent",
+ * "failed", or "skipped" (no email address on the contact).
+ *
+ * Returns { email: "sent"|"failed"|"skipped", sms: "skipped" }.
  */
 async function sendConfirmations({ token, contactId, type, ref, firstName, email, phone }) {
   const subject = 'You are in — your Rap Snacks demo submission ' + ref;
   const greeting = 'Hi ' + (firstName || 'there') + ',';
-  const emailLines = type === 'biz'
-    ? [
-        greeting,
-        'You are in. Your Rap Snacks demo inquiry reference is ' + ref + '.',
-        'The team has your restock and sales inquiry in their system and reviews every real one. If it fits, the team reaches out on the contact info you gave.',
-        'Thanks for reaching out.',
-      ]
-    : [
-        greeting,
-        'You are in. Your Rap Snacks demo submission reference is ' + ref + '.',
-        'The team has your submission in their system and reviews every real one. If it fits, the team reaches out on the contact info you gave.',
-        'Thanks for stepping up.',
-      ];
-  // Featured snack image on top, centered at about 480px wide, above
-  // the "You are in" text.
-  const imageHtml = '<p style="text-align:center;margin:0 0 16px;">'
-    + '<img src="' + FEATURED_SNACK_IMAGE_URL + '" alt="' + escapeHtml(FEATURED_SNACK_NAME) + '" width="480" '
-    + 'style="display:block;margin:0 auto;max-width:480px;width:100%;height:auto;" /></p>';
-  const html = imageHtml + emailLines.map((line) => '<p>' + escapeHtml(line) + '</p>').join('');
+  const refCaption = type === 'biz'
+    ? 'Your Rap Snacks demo inquiry reference'
+    : 'Your Rap Snacks demo submission reference';
+  const bodyLine = type === 'biz'
+    ? 'The team has your restock and sales inquiry in their system and reviews every real one. If it fits, the team reaches out on the contact info you gave.'
+    : 'The team has your submission in their system and reviews every real one. If it fits, the team reaches out on the contact info you gave.';
+  const thanksLine = type === 'biz' ? 'Thanks for reaching out.' : 'Thanks for stepping up.';
+  const textLine = 'This same confirmation can also arrive by text the moment your conversation ends — it just needs to be switched on.';
+  const font = 'font-family:Arial,Helvetica,sans-serif;';
+  const gradient = 'background-color:#dd8a0d;background:linear-gradient(135deg,#dd8a0d 30%,#e8c100);';
+
+  // Themed HTML email: tables and inline styles only, no external CSS.
+  const html = ''
+    + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0;padding:0;background-color:#050505;">'
+    + '<tr><td align="center" style="padding:24px 12px;">'
+    + '<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background-color:#151718;border:1px solid #323333;border-radius:14px;">'
+    // Header band in their amber-to-gold gradient (solid amber fallback).
+    + '<tr><td align="center" bgcolor="#dd8a0d" style="' + gradient + 'padding:22px 24px;border-radius:14px 14px 0 0;">'
+    + '<span style="' + font + 'font-size:20px;font-weight:800;letter-spacing:0.14em;color:#ffffff;text-transform:uppercase;">YOUR FACE. YOUR FLAVOR. YOUR BAG.</span>'
+    + '</td></tr>'
+    // Thin red accent strip under the band — their red, used sparingly.
+    + '<tr><td bgcolor="#d20000" style="background-color:#d20000;height:4px;line-height:4px;font-size:4px;">&nbsp;</td></tr>'
+    // Featured snack image, prominent under the header.
+    + '<tr><td align="center" style="padding:24px 24px 4px;">'
+    + '<img src="' + FEATURED_SNACK_IMAGE_URL + '" alt="' + escapeHtml(FEATURED_SNACK_NAME) + '" width="480" style="display:block;max-width:480px;width:100%;height:auto;border-radius:10px;" />'
+    + '</td></tr>'
+    // Greeting, headline, and the reference caption.
+    + '<tr><td style="padding:16px 32px 0;">'
+    + '<p style="' + font + 'font-size:16px;color:#e8e9eb;margin:0 0 10px;">' + escapeHtml(greeting) + '</p>'
+    + '<p style="' + font + 'font-size:30px;font-weight:900;color:#e8e9eb;margin:0;">You are in</p>'
+    + '<p style="' + font + 'font-size:14px;color:#919da9;margin:8px 0 0;">' + escapeHtml(refCaption) + ':</p>'
+    + '</td></tr>'
+    // The reference number, big, on their gradient.
+    + '<tr><td align="center" style="padding:14px 32px 4px;">'
+    + '<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>'
+    + '<td align="center" bgcolor="#dd8a0d" style="' + gradient + 'border-radius:999px;padding:12px 30px;">'
+    + '<span style="' + font + 'font-size:26px;font-weight:900;letter-spacing:0.08em;color:#ffffff;">' + escapeHtml(ref) + '</span>'
+    + '</td></tr></table>'
+    + '</td></tr>'
+    // Body: the team has it, reviews every real one, reaches out.
+    + '<tr><td style="padding:14px 32px 0;">'
+    + '<p style="' + font + 'font-size:16px;line-height:1.5;color:#e8e9eb;margin:0 0 12px;">' + escapeHtml(bodyLine) + '</p>'
+    + '<p style="' + font + 'font-size:16px;line-height:1.5;color:#e8e9eb;margin:0;">' + escapeHtml(thanksLine) + '</p>'
+    + '</td></tr>'
+    // Closing line: the text confirmation exists, just switched off.
+    + '<tr><td style="padding:22px 32px 28px;">'
+    + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#1a1c20;border:1px solid #323333;border-radius:10px;">'
+    + '<tr><td align="center" style="padding:14px 18px;">'
+    + '<span style="' + font + 'font-size:13px;line-height:1.5;color:#919da9;">' + escapeHtml(textLine) + '</span>'
+    + '</td></tr></table>'
+    + '</td></tr>'
+    + '</table>'
+    + '</td></tr>'
+    + '</table>';
+
   const smsText = 'You are in. Your Rap Snacks demo submission reference is ' + ref + '. The team has it in their system and reviews every real one. If it fits, they reach out here.';
 
   async function attempt(channel) {
@@ -155,8 +216,10 @@ async function sendConfirmations({ token, contactId, type, ref, firstName, email
     }
   }
 
-  // Independent channels, run together so Nova's webhook stays fast.
-  const [emailStatus, smsStatus] = await Promise.all([attempt('email'), attempt('sms')]);
+  const emailStatus = await attempt('email');
+  // SMS is off unless SMS_CONFIRMATIONS_ENABLED is flipped on — while
+  // it is off, no text is attempted and the channel reports "skipped".
+  const smsStatus = SMS_CONFIRMATIONS_ENABLED ? await attempt('sms') : 'skipped';
   return { email: emailStatus, sms: smsStatus };
 }
 
@@ -271,8 +334,9 @@ async function createIntake(data) {
     throw fail(502, 'The CRM did not take that one: ' + (err.message || 'unknown error') + ' — please use the email option so nothing gets lost.');
   }
 
-  // Confirmation email + text to the visitor. Follow-on only: whatever
-  // happens here, the save above already succeeded and still succeeds.
+  // Confirmation email to the visitor (SMS is off — see
+  // SMS_CONFIRMATIONS_ENABLED). Follow-on only: whatever happens
+  // here, the save above already succeeded and still succeeds.
   const notify = await sendConfirmations({ token, contactId, type, ref, firstName, email, phone });
 
   return { ref, contactId, opportunityId, notify };
