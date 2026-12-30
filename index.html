@@ -7,8 +7,8 @@
 <meta name="description" content="Working sample built for Rap Snacks by Sudden Impact Agency. Talk to Nova, the live AI submissions host, and pitch to get your face and flavor on the bag.">
 <style>
   :root{
-    --black:#0a0a0a; --panel:#141414; --panel2:#1c1c1c;
-    --yellow:#ffd21f; --red:#e8322a; --white:#ffffff; --grey:#b9b9b9;
+    --black:#050505; --panel:#151718; --panel2:#1a1c20;
+    --yellow:#e8c100; --amber:#dd8a0d; --red:#d20000; --white:#ffffff; --grey:#919da9;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -21,13 +21,13 @@
   .topbar .sample strong{color:var(--white);}
   /* hero */
   .hero{text-align:center;padding:26px 0 8px;}
-  .kicker{display:inline-block;background:var(--red);color:#fff;font-weight:800;letter-spacing:.14em;font-size:12px;padding:6px 14px;border-radius:999px;text-transform:uppercase;}
+  .kicker{display:inline-block;background:linear-gradient(135deg,var(--amber) 30%,var(--yellow));color:#fff;font-weight:800;letter-spacing:.14em;font-size:12px;padding:6px 14px;border-radius:999px;text-transform:uppercase;}
   h1{font-family:Impact,'Arial Black','Segoe UI',sans-serif;font-size:clamp(44px,11vw,84px);line-height:.98;letter-spacing:.01em;text-transform:uppercase;margin:18px 0 6px;}
   h1 .y{color:var(--yellow);} h1 .r{color:var(--red);}
-  .sub{max-width:620px;margin:10px auto 0;color:#e8e8e8;font-size:clamp(16px,4.4vw,19px);}
+  .sub{max-width:620px;margin:10px auto 0;color:#e8e9eb;font-size:clamp(16px,4.4vw,19px);}
   .sub strong{color:var(--yellow);}
   /* agent */
-  .agent-card{background:var(--panel);border:2px solid var(--yellow);border-radius:18px;padding:14px;margin:28px 0 6px;box-shadow:0 0 0 4px rgba(255,210,31,.12), 0 18px 40px rgba(0,0,0,.55);}
+  .agent-card{background:var(--panel);border:2px solid var(--yellow);border-radius:18px;padding:14px;margin:28px 0 6px;box-shadow:0 0 0 4px rgba(232,193,0,.12), 0 18px 40px rgba(0,0,0,.55);}
   .agent-head{display:flex;align-items:center;gap:10px;padding:2px 4px 12px;}
   .dot{width:11px;height:11px;border-radius:50%;background:#37d67a;box-shadow:0 0 10px #37d67a;flex:none;}
   .agent-head .t{font-weight:800;font-size:17px;}
@@ -39,41 +39,41 @@
   /* steps */
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 4px;}
   @media (max-width:640px){ .steps{grid-template-columns:1fr;} }
-  .step{background:var(--panel2);border-radius:14px;padding:16px;border-top:4px solid var(--red);}
+  .step{background:var(--panel2);border-radius:14px;padding:16px;border-top:4px solid var(--amber);}
   .step .n{font-family:Impact,'Arial Black',sans-serif;font-size:26px;color:var(--yellow);}
   .step .h{font-weight:800;margin:4px 0 4px;font-size:16px;}
   .step p{color:var(--grey);font-size:14px;}
   /* biz strip */
-  .biz{margin:26px 0 0;background:linear-gradient(90deg,rgba(232,50,42,.16),rgba(255,210,31,.12));border:1px solid rgba(255,210,31,.35);border-radius:14px;padding:16px 18px;font-size:15px;}
+  .biz{margin:26px 0 0;background:linear-gradient(90deg,rgba(221,138,13,.16),rgba(232,193,0,.12));border:1px solid rgba(232,193,0,.35);border-radius:14px;padding:16px 18px;font-size:15px;}
   .biz strong{color:var(--yellow);}
   /* form */
-  .form-card{background:var(--panel);border-radius:18px;padding:22px 18px;margin-top:30px;border:1px solid #2a2a2a;}
+  .form-card{background:var(--panel);border-radius:18px;padding:22px 18px;margin-top:30px;border:1px solid #323333;}
   .form-card h2{font-family:Impact,'Arial Black',sans-serif;text-transform:uppercase;font-size:clamp(26px,6vw,34px);letter-spacing:.02em;}
   .form-card h2 span{color:var(--yellow);}
   .form-card .fp{color:var(--grey);font-size:14.5px;margin:6px 0 16px;}
   .toggle{display:flex;gap:8px;margin-bottom:18px;}
-  .toggle button{flex:1;padding:12px;border-radius:10px;border:2px solid #333;background:#0f0f0f;color:#fff;font-weight:800;font-size:15px;cursor:pointer;}
-  .toggle button.on{border-color:var(--yellow);background:rgba(255,210,31,.12);color:var(--yellow);}
-  label{display:block;font-size:13px;font-weight:700;letter-spacing:.03em;margin:14px 0 5px;color:#e8e8e8;}
+  .toggle button{flex:1;padding:12px;border-radius:10px;border:2px solid #323333;background:#151718;color:#fff;font-weight:800;font-size:15px;cursor:pointer;}
+  .toggle button.on{border-color:var(--yellow);background:rgba(232,193,0,.12);color:var(--yellow);}
+  label{display:block;font-size:13px;font-weight:700;letter-spacing:.03em;margin:14px 0 5px;color:#e8e9eb;}
   label i{color:var(--red);font-style:normal;}
-  input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#0f0f0f;color:#fff;font-size:16px;font-family:inherit;}
+  input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #323333;background:#151718;color:#fff;font-size:16px;font-family:inherit;}
   input:focus,select:focus,textarea:focus{outline:2px solid var(--yellow);border-color:var(--yellow);}
   textarea{min-height:96px;resize:vertical;}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
   @media (max-width:560px){ .row{grid-template-columns:1fr;} }
-  .submit{width:100%;margin-top:22px;background:var(--yellow);color:#000;border:none;font-weight:900;font-size:18px;letter-spacing:.03em;padding:15px;border-radius:12px;cursor:pointer;text-transform:uppercase;}
+  .submit{width:100%;margin-top:22px;background:linear-gradient(135deg,var(--amber) 30%,var(--yellow));color:#fff;border:none;font-weight:900;font-size:18px;letter-spacing:.03em;padding:15px;border-radius:12px;cursor:pointer;text-transform:uppercase;}
   .submit:active{transform:scale(.99);}
-  .fineprint{color:#8a8a8a;font-size:12.5px;margin-top:12px;text-align:center;}
+  .fineprint{color:var(--grey);font-size:12.5px;margin-top:12px;text-align:center;}
   .confirm{display:none;background:#0f2417;border:1px solid #37d67a;border-radius:14px;padding:20px;margin-top:22px;}
   .confirm h3{color:#37d67a;font-size:20px;margin-bottom:6px;}
-  .confirm p{font-size:14.5px;color:#e8e8e8;}
+  .confirm p{font-size:14.5px;color:#e8e9eb;}
   .confirm .ref{font-weight:900;color:var(--yellow);letter-spacing:.05em;}
-  .confirm a.send{display:inline-block;margin-top:14px;background:var(--yellow);color:#000;font-weight:900;text-decoration:none;padding:12px 18px;border-radius:10px;}
-  .confirm pre{white-space:pre-wrap;background:#0a0a0a;border:1px solid #2a2a2a;border-radius:10px;padding:12px;margin-top:12px;font-size:13px;color:#d8d8d8;max-height:240px;overflow:auto;}
+  .confirm a.send{display:inline-block;margin-top:14px;background:linear-gradient(135deg,var(--amber) 30%,var(--yellow));color:#fff;font-weight:900;text-decoration:none;padding:12px 18px;border-radius:10px;}
+  .confirm pre{white-space:pre-wrap;background:#050505;border:1px solid #323333;border-radius:10px;padding:12px;margin-top:12px;font-size:13px;color:#d8d8d8;max-height:240px;overflow:auto;}
   /* footer */
-  footer{margin-top:40px;text-align:center;color:#8a8a8a;font-size:13px;}
+  footer{margin-top:40px;text-align:center;color:var(--grey);font-size:13px;}
   footer img{width:54px;height:54px;object-fit:contain;margin-bottom:8px;}
-  footer .call{color:#e8e8e8;font-size:14px;margin-top:6px;}
+  footer .call{color:#e8e9eb;font-size:14px;margin-top:6px;}
   footer .call strong{color:var(--yellow);}
 </style>
 </head>
@@ -166,13 +166,13 @@
         <label>Anything else the sales team should know?</label><textarea name="biz_notes"></textarea>
       </div>
 
-      <button class="submit" type="submit">Send my submission</button>
-      <p class="fineprint">Demo form: sending opens your email app with your submission addressed to Sudden Impact Agency, the team running this sample, so nothing gets lost.</p>
+      <button class="submit" type="submit" id="submitBtn">Send my submission</button>
+      <p class="fineprint">Sending saves your submission straight into the team's system. If that connection is ever down, sending opens your email app with it instead, so nothing gets lost.</p>
     </form>
 
     <div class="confirm" id="confirm">
       <h3>You are in.</h3>
-      <p>Your submission reference is <span class="ref" id="refCode"></span>. One last step: tap the button below to send it to the team from your email. If it fits, the team reaches out on the contact info you gave.</p>
+      <p>Your submission reference is <span class="ref" id="refCode"></span>. <span id="confirmTail">One last step: tap the button below to send it to the team from your email. If it fits, the team reaches out on the contact info you gave.</span></p>
       <a class="send" id="mailtoBtn" href="#">Send it to the team</a>
       <pre id="summary"></pre>
     </div>
@@ -227,16 +227,56 @@
     }
     var phone = mode === 'artist' ? v('phone') : v('biz_phone');
     var digits = phone.replace(/\D/g, '');
-    var ref = 'RSN-' + (digits.slice(-6) || Math.floor(100000 + Math.random()*900000));
+    var localRef = 'RSN-' + (digits.slice(-6) || Math.floor(100000 + Math.random()*900000));
     var body = lines.join('\n');
-    try { localStorage.setItem('rsn_' + ref, body); } catch(err){}
-    document.getElementById('refCode').textContent = ref;
-    document.getElementById('summary').textContent = body;
-    var btn = document.getElementById('mailtoBtn');
-    btn.href = 'mailto:don@suddenimpactagency.io?subject=' + encodeURIComponent('Rap Snacks demo submission ' + ref) + '&body=' + encodeURIComponent(body + '\n\nReference: ' + ref);
-    var c = document.getElementById('confirm');
-    c.style.display = 'block';
-    c.scrollIntoView({behavior:'smooth', block:'center'});
+    var submitBtn = document.getElementById('submitBtn');
+    var confirmBox = document.getElementById('confirm');
+    var mailtoBtn = document.getElementById('mailtoBtn');
+
+    function showConfirm(ref, inSystem){
+      try { localStorage.setItem('rsn_' + ref, body); } catch(err){}
+      document.getElementById('refCode').textContent = ref;
+      document.getElementById('summary').textContent = body + '\n\nReference: ' + ref;
+      if(inSystem){
+        document.getElementById('confirmTail').textContent = 'The team has it in their system now. Nothing else to do. If it fits, the team reaches out on the contact info you gave.';
+        mailtoBtn.style.display = 'none';
+      } else {
+        document.getElementById('confirmTail').textContent = 'One last step: tap the button below to send it to the team from your email. If it fits, the team reaches out on the contact info you gave.';
+        mailtoBtn.style.display = '';
+        mailtoBtn.href = 'mailto:don@suddenimpactagency.io?subject=' + encodeURIComponent('Rap Snacks demo submission ' + ref) + '&body=' + encodeURIComponent(body + '\n\nReference: ' + ref);
+      }
+      confirmBox.style.display = 'block';
+      confirmBox.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+
+    // Send it to the CRM (HighLevel) through the site's own submit endpoint.
+    var payload = { type: mode };
+    ['stage_name','real_name','city','phone','email','ig_handle','ig_followers','tt_handle','tt_followers','other_socials','music_links','why_you',
+     'biz_name','biz_location','biz_contact','biz_phone','biz_email','biz_need','biz_notes']
+     .forEach(function(n){ payload[n] = v(n); });
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+    fetch('/api/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function(r){
+      return r.json().catch(function(){ return { ok:false }; });
+    }).then(function(data){
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send my submission';
+      if(data && data.ok && data.ref){
+        showConfirm(data.ref, true);
+      } else {
+        // CRM connection did not take it — fall back to email so nothing is lost.
+        showConfirm(localRef, false);
+      }
+    }).catch(function(){
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send my submission';
+      showConfirm(localRef, false);
+    });
   });
 </script>
 </body>
