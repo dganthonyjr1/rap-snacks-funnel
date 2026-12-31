@@ -60,6 +60,11 @@ const GHL_CONVERSATIONS_VERSION = '2021-04-15';
 const PIPELINE_ID = '2jLJ4RUhCV6PVb58lL0N';
 const FIRST_STAGE_ID = 'c5553071-3508-4b51-a987-8987b7ecb814'; // "New Prospect"
 const TAG = 'rap-snacks-demo';
+// Live-window marker for the public We Got Next board (api/board.js):
+// every save from the live build onward carries this tag, and the
+// board only counts saves that carry it, so earlier proof entries
+// never appear on the public board.
+const LIVE_TAG = 'rap-snacks-live';
 const SOURCE = 'Rap Snacks demo funnel';
 
 // Featured snack image carried by the confirmation email, so it
@@ -382,7 +387,7 @@ async function createIntake(data) {
     //    other once the contact exists, so they run together. That keeps
     //    the whole chain fast enough for Anam's 10-second webhook limit.
     const [, , oppResp] = await Promise.all([
-      ghl('/contacts/' + contactId + '/tags', token, { tags: smsConsent ? [TAG, 'sms-consent'] : [TAG] }),
+      ghl('/contacts/' + contactId + '/tags', token, { tags: smsConsent ? [TAG, LIVE_TAG, 'sms-consent'] : [TAG, LIVE_TAG] }),
       ghl('/contacts/' + contactId + '/notes', token, {
         body: detailLines.join('\n'),
       }),
