@@ -167,6 +167,11 @@ async function sendConfirmations({ token, contactId, type, ref, firstName, email
       : 'The team has your submission in their system and reviews every real one. If it fits, the team reaches out on the contact info you gave.';
   const thanksLine = type === 'biz' ? 'Thanks for reaching out.' : type === 'fan' ? 'Thanks for riding with the culture.' : 'Thanks for stepping up.';
   const textLine = 'This same confirmation can also arrive by text the moment your conversation ends, it just needs to be switched on.';
+  // Every link in this email carries the visitor's reference and UTM
+  // tags, so a click traces back to this exact person through the
+  // whole follow up sequence.
+  const boardUrl = 'https://rap-snacks.suddenimpactagency.io/live?ref=' + encodeURIComponent(ref)
+    + '&amp;utm_source=confirmation_email&amp;utm_medium=email&amp;utm_campaign=confirmation';
   const font = 'font-family:Arial,Helvetica,sans-serif;';
   const gradient = 'background-color:#dd8a0d;background:linear-gradient(135deg,#dd8a0d 30%,#e8c100);';
 
@@ -198,6 +203,10 @@ async function sendConfirmations({ token, contactId, type, ref, firstName, email
     + '<span style="' + font + 'font-size:26px;font-weight:900;letter-spacing:0.08em;color:#ffffff;">' + escapeHtml(ref) + '</span>'
     + '</td></tr></table>'
     + '</td></tr>'
+    // Live board button, carrying the reference and UTM tags.
+    + '<tr><td align="center" style="padding:16px 32px 0;">'
+    + '<a href="' + boardUrl + '" style="' + font + 'display:inline-block;background-color:#1a1c20;border:1px solid #dd8a0d;border-radius:999px;padding:10px 24px;font-size:14px;font-weight:700;color:#e8c100;text-decoration:none;">Watch the live board</a>'
+    + '</td></tr>'
     // Body: the team has it, reviews every real one, reaches out.
     + '<tr><td style="padding:14px 32px 0;">'
     + '<p style="' + font + 'font-size:16px;line-height:1.5;color:#e8e9eb;margin:0 0 12px;">' + escapeHtml(bodyLine) + '</p>'
@@ -220,9 +229,18 @@ async function sendConfirmations({ token, contactId, type, ref, firstName, email
     try {
       if (channel === 'email') {
         if (!email) return 'skipped';
+        // emailTo is required in practice: without it the API rejects
+        // the send with "Unable to send e-mail, contact's e-mail is
+        // invalid" (proven live 2026-12-31, error code
+        // CONVERSATIONS_MSG_INVALID_EMAIL), even when the contact
+        // carries a valid address. With emailTo set to the contact's
+        // own address the same call returns 201, queued. emailTo must
+        // match the contact's primary or additional email exactly, or
+        // the API rejects it with CONVERSATIONS_MSG_INVALID_EMAILTO.
         await ghl('/conversations/messages', token, {
           type: 'Email',
           contactId,
+          emailTo: email,
           subject,
           html,
         }, GHL_CONVERSATIONS_VERSION);
