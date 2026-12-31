@@ -43,6 +43,12 @@
   .again-btn{background:linear-gradient(135deg,var(--amber) 30%,var(--yellow));color:#fff;border:none;font-weight:900;font-size:15px;padding:12px 20px;border-radius:10px;cursor:pointer;text-transform:uppercase;letter-spacing:.03em;}
   .agent-note{text-align:center;color:var(--grey);font-size:13px;margin-top:10px;}
   .agent-note strong{color:#fff;}
+  /* scan mode: a scan arrival skips the intro and lands on Maya first */
+  .scan-line{display:none;text-align:center;font-weight:800;font-size:20px;color:#fff;padding:24px 8px 0;}
+  html.scan .scan-line{display:block;}
+  html.scan .topbar{display:none;}
+  html.scan .hero{display:none;}
+  html.scan .agent-card{margin-top:18px;}
   /* hero value strip */
   .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:left;}
   .sstep{background:var(--panel2);border-radius:10px;padding:9px 10px;font-size:12.5px;font-weight:700;line-height:1.3;display:flex;gap:7px;align-items:flex-start;}
@@ -92,6 +98,17 @@
   footer .call{color:#e8e9eb;font-size:14px;margin-top:6px;}
   footer .call strong{color:var(--yellow);}
 </style>
+<script>
+  // A scan link carries scan=1. When it does, the page adds the scan
+  // class before anything paints, so the intro stays out of the way
+  // and Maya is the first thing on screen.
+  (function(){
+    var scanned = false;
+    try { scanned = new URLSearchParams(window.location.search).get('scan') === '1'; }
+    catch(e){ scanned = /[?&]scan=1(&|$)/.test(window.location.search); }
+    if(scanned){ document.documentElement.classList.add('scan'); }
+  })();
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -106,6 +123,8 @@
     <h1>Your <span class="y">Face.</span><br>Your <span class="r">Flavor.</span><br>Your Bag.</h1>
     <p class="sub">Rap Snacks puts artists on the bag. This is where you pitch it. <strong>Talk to Maya</strong>, the live submissions host. She asks the questions, takes your info, and real submissions reach the team.</p>
   </section>
+
+  <p class="scan-line">You scanned. Maya is right here.</p>
 
   <section class="agent-card" id="talk">
     <div class="agent-head">
