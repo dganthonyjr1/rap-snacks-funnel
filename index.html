@@ -122,6 +122,8 @@
 
   <div class="biz"><strong>Store owner or distributor?</strong> Maya takes that too. Tell her you run a store or move product and she will take your business name, location and contact for a sales conversation. The form below has a business option as well.</div>
 
+  <div class="biz"><strong>Scanned a bag?</strong> The artist on the bag is the show. This is the other half: tell Maya you scanned a bag and she will take your name, phone, email, city and favorite artist, so the next drop reaches you instead of passing you by. Content is never the end of a scan here. Capture is. The form below has a fan option too.</div>
+
   <section class="form-card" id="form">
     <h2>Prefer to type it? <span>Send the form.</span></h2>
     <p class="fp">Same questions Maya asks, in writing. Fill it all in. Half a submission does not count.</p>
@@ -129,6 +131,7 @@
     <div class="toggle">
       <button type="button" id="tgArtist" class="on">I am an artist</button>
       <button type="button" id="tgBiz">Store / distributor</button>
+      <button type="button" id="tgFan">I scanned a bag</button>
     </div>
 
     <form id="intake" novalidate>
@@ -177,6 +180,25 @@
         <label>Anything else the sales team should know?</label><textarea name="biz_notes"></textarea>
       </div>
 
+      <!-- FAN FIELDS -->
+      <div id="fanFields" style="display:none;">
+        <div class="row">
+          <div><label>Your name <i>*</i></label><input name="fan_name" autocomplete="name"></div>
+          <div><label>City <i>*</i></label><input name="fan_city" autocomplete="address-level2"></div>
+        </div>
+        <div class="row">
+          <div><label>Phone <i>*</i></label><input name="fan_phone" type="tel" autocomplete="tel"></div>
+          <div><label>Email <i>*</i></label><input name="fan_email" type="email" autocomplete="email"></div>
+        </div>
+        <label>Favorite Rap Snacks artist</label><input name="favorite_artist" placeholder="e.g. Lil Baby, Snoop Dogg, Nicki Minaj">
+        <label>What are you here for?</label>
+        <select name="interest">
+          <option value="Bag scan">I scanned a bag — keep me posted on drops</option>
+          <option value="FundKit">BossUp FundKit — kits to sell or fundraise</option>
+          <option value="DISRUPT">DISRUPT Summit — I want in</option>
+        </select>
+      </div>
+
       <button class="submit" type="submit" id="submitBtn">Send my submission</button>
       <p class="fineprint">Sending saves your submission straight into the team's system. If that connection is ever down, sending opens your email app with it instead, so nothing gets lost.</p>
     </form>
@@ -200,17 +222,20 @@
 <script src="https://unpkg.com/@anam-ai/agent-widget"></script>
 <script>
   var mode = 'artist';
-  var tgA = document.getElementById('tgArtist'), tgB = document.getElementById('tgBiz');
-  var aF = document.getElementById('artistFields'), bF = document.getElementById('bizFields');
+  var tgA = document.getElementById('tgArtist'), tgB = document.getElementById('tgBiz'), tgF = document.getElementById('tgFan');
+  var aF = document.getElementById('artistFields'), bF = document.getElementById('bizFields'), fF = document.getElementById('fanFields');
   function setMode(m){
     mode = m;
     tgA.classList.toggle('on', m === 'artist');
     tgB.classList.toggle('on', m === 'biz');
+    tgF.classList.toggle('on', m === 'fan');
     aF.style.display = m === 'artist' ? '' : 'none';
     bF.style.display = m === 'biz' ? '' : 'none';
+    fF.style.display = m === 'fan' ? '' : 'none';
   }
   tgA.addEventListener('click', function(){ setMode('artist'); });
   tgB.addEventListener('click', function(){ setMode('biz'); });
+  tgF.addEventListener('click', function(){ setMode('fan'); });
 
   document.getElementById('intake').addEventListener('submit', function(e){
     e.preventDefault();
@@ -225,6 +250,12 @@
       lines.push('TikTok: ' + (v('tt_handle') || '-') + ' (' + (v('tt_followers') || '0') + ' followers)');
       lines.push('Other socials: ' + (v('other_socials') || '-'));
       req('Music links', v('music_links')); req('Why you', v('why_you'));
+    } else if(mode === 'fan'){
+      lines.push('TYPE: Fan — bag scan signup');
+      req('Your name', v('fan_name')); req('City', v('fan_city'));
+      req('Phone', v('fan_phone')); req('Email', v('fan_email'));
+      lines.push('Favorite artist: ' + (v('favorite_artist') || '-'));
+      lines.push('Interest: ' + v('interest'));
     } else {
       lines.push('TYPE: Store / distributor inquiry');
       req('Business name', v('biz_name')); req('Location', v('biz_location'));
@@ -236,7 +267,7 @@
       alert('A few required pieces are missing: ' + missing.join(', ') + '. Maya would not let that slide either. Fill them in and send again.');
       return;
     }
-    var phone = mode === 'artist' ? v('phone') : v('biz_phone');
+    var phone = mode === 'artist' ? v('phone') : mode === 'fan' ? v('fan_phone') : v('biz_phone');
     var digits = phone.replace(/\D/g, '');
     var localRef = 'RSN-' + (digits.slice(-6) || Math.floor(100000 + Math.random()*900000));
     var body = lines.join('\n');
@@ -263,7 +294,8 @@
     // Send it to the CRM (HighLevel) through the site's own submit endpoint.
     var payload = { type: mode };
     ['stage_name','real_name','city','phone','email','ig_handle','ig_followers','tt_handle','tt_followers','other_socials','music_links','why_you',
-     'biz_name','biz_location','biz_contact','biz_phone','biz_email','biz_need','biz_notes']
+     'biz_name','biz_location','biz_contact','biz_phone','biz_email','biz_need','biz_notes',
+     'fan_name','fan_city','fan_phone','fan_email','favorite_artist','interest']
      .forEach(function(n){ payload[n] = v(n); });
 
     submitBtn.disabled = true;
