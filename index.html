@@ -69,6 +69,9 @@
   .submit{width:100%;margin-top:22px;background:linear-gradient(135deg,var(--amber) 30%,var(--yellow));color:#fff;border:none;font-weight:900;font-size:18px;letter-spacing:.03em;padding:15px;border-radius:12px;cursor:pointer;text-transform:uppercase;}
   .submit:active{transform:scale(.99);}
   .fineprint{color:var(--grey);font-size:12.5px;margin-top:12px;text-align:center;}
+  .consent{display:flex;gap:10px;align-items:flex-start;margin-top:20px;background:var(--panel2);border:1px solid #323333;border-radius:10px;padding:12px 14px;}
+  .consent input{width:auto;margin-top:3px;flex:none;accent-color:var(--yellow);}
+  .consent label{display:inline;margin:0;font-size:13.5px;font-weight:600;letter-spacing:0;color:#e8e9eb;line-height:1.4;cursor:pointer;}
   .confirm{display:none;background:#0f2417;border:1px solid #37d67a;border-radius:14px;padding:20px;margin-top:22px;}
   .confirm h3{color:#37d67a;font-size:20px;margin-bottom:6px;}
   .confirm p{font-size:14.5px;color:#e8e9eb;}
@@ -199,6 +202,11 @@
         </select>
       </div>
 
+      <div class="consent">
+        <input type="checkbox" id="smsConsent" name="sms_consent" value="yes">
+        <label for="smsConsent">Text me at this number about drops and events. Msg and data rates may apply. Reply STOP to end.</label>
+      </div>
+
       <button class="submit" type="submit" id="submitBtn">Send my submission</button>
       <p class="fineprint">Sending saves your submission straight into the team's system. If that connection is ever down, sending opens your email app with it instead, so nothing gets lost.</p>
     </form>
@@ -240,6 +248,7 @@
   document.getElementById('intake').addEventListener('submit', function(e){
     e.preventDefault();
     var f = e.target, v = function(n){ return (f.elements[n] && f.elements[n].value || '').trim(); };
+    var smsConsent = !!(f.elements['sms_consent'] && f.elements['sms_consent'].checked);
     var lines = [], missing = [];
     function req(label, val){ if(!val){ missing.push(label); } lines.push(label + ': ' + (val || '-')); }
     if(mode === 'artist'){
@@ -263,6 +272,7 @@
       lines.push('Need: ' + v('biz_need'));
       lines.push('Notes: ' + (v('biz_notes') || '-'));
     }
+    lines.push('Text updates: ' + (smsConsent ? 'yes' : 'no'));
     if(missing.length){
       alert('A few required pieces are missing: ' + missing.join(', ') + '. Maya would not let that slide either. Fill them in and send again.');
       return;
@@ -297,6 +307,7 @@
      'biz_name','biz_location','biz_contact','biz_phone','biz_email','biz_need','biz_notes',
      'fan_name','fan_city','fan_phone','fan_email','favorite_artist','interest']
      .forEach(function(n){ payload[n] = v(n); });
+    payload.sms_consent = smsConsent;
 
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending...';
