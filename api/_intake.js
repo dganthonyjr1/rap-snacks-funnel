@@ -153,7 +153,7 @@ function escapeHtml(v) {
  * Returns { email: "sent"|"failed"|"skipped", sms: "skipped" }.
  */
 async function sendConfirmations({ token, contactId, type, ref, firstName, email, phone }) {
-  const subject = 'You are in — your Rap Snacks demo submission ' + ref;
+  const subject = 'You are in, your Rap Snacks demo submission ' + ref;
   const greeting = 'Hi ' + (firstName || 'there') + ',';
   const refCaption = type === 'biz'
     ? 'Your Rap Snacks demo inquiry reference'
@@ -166,7 +166,7 @@ async function sendConfirmations({ token, contactId, type, ref, firstName, email
       ? 'You scanned the bag, and now the brand can actually reach you. When a new flavor drops, an artist bag lands, or Rap Snacks comes to your city, you hear it from the team on the contact info you gave.'
       : 'The team has your submission in their system and reviews every real one. If it fits, the team reaches out on the contact info you gave.';
   const thanksLine = type === 'biz' ? 'Thanks for reaching out.' : type === 'fan' ? 'Thanks for riding with the culture.' : 'Thanks for stepping up.';
-  const textLine = 'This same confirmation can also arrive by text the moment your conversation ends — it just needs to be switched on.';
+  const textLine = 'This same confirmation can also arrive by text the moment your conversation ends, it just needs to be switched on.';
   const font = 'font-family:Arial,Helvetica,sans-serif;';
   const gradient = 'background-color:#dd8a0d;background:linear-gradient(135deg,#dd8a0d 30%,#e8c100);';
 
@@ -255,7 +255,7 @@ async function createIntake(data) {
   const token = process.env.GHL_PRIVATE_TOKEN;
   const locationId = process.env.GHL_LOCATION_ID;
   if (!token || !locationId) {
-    throw fail(500, 'The demo CRM is not connected yet (missing GHL_PRIVATE_TOKEN / GHL_LOCATION_ID). Your submission was not saved — please use the email option instead.');
+    throw fail(500, 'The demo CRM is not connected yet (missing GHL_PRIVATE_TOKEN / GHL_LOCATION_ID). Your submission was not saved, please use the email option instead.');
   }
 
   data = data || {};
@@ -300,7 +300,7 @@ async function createIntake(data) {
     if (s(data.beat_owned)) detailLines.push('Beat ownership: ' + s(data.beat_owned));
     if (s(data.availability)) detailLines.push('Availability: ' + s(data.availability));
     if (!displayName || !phone || !email) {
-      throw fail(400, 'Missing a name, phone, or email — Nova would not let that slide either. Fill them in and send again.');
+      throw fail(400, 'Missing a name, phone, or email, Nova would not let that slide either. Fill them in and send again.');
     }
   } else if (type === 'fan') {
     // Fan door: a bag scan ends in capture, not just content. The form
@@ -321,7 +321,7 @@ async function createIntake(data) {
       ? 'TYPE: FundKit interest (Rap Snacks demo funnel)'
       : /disrupt/i.test(interest)
         ? 'TYPE: DISRUPT Summit interest (Rap Snacks demo funnel)'
-        : 'TYPE: Fan — bag scan signup (Rap Snacks demo funnel)';
+        : 'TYPE: Fan, bag scan signup (Rap Snacks demo funnel)';
     detailLines = [
       noteType,
       'Full name: ' + (fanName || '-'),
@@ -332,7 +332,7 @@ async function createIntake(data) {
     ];
     if (interest) detailLines.push('Interest: ' + interest);
     if (!displayName || !phone || !email) {
-      throw fail(400, 'Missing your name, phone, or email — Maya would not let that slide either. Fill them in and send again.');
+      throw fail(400, 'Missing your name, phone, or email, Maya would not let that slide either. Fill them in and send again.');
     }
   } else {
     const contactName = s(data.biz_contact);
@@ -396,7 +396,7 @@ async function createIntake(data) {
         pipelineId: PIPELINE_ID,
         pipelineStageId: FIRST_STAGE_ID,
         contactId,
-        name: displayName + ' — Rap Snacks demo (' + ref + ')',
+        name: displayName + ', Rap Snacks demo (' + ref + ')',
         status: 'open',
         source: SOURCE,
       }),
@@ -405,7 +405,7 @@ async function createIntake(data) {
     opportunityId = opportunity.id || null;
   } catch (err) {
     if (err.status) throw err;
-    throw fail(502, 'The CRM did not take that one: ' + (err.message || 'unknown error') + ' — please use the email option so nothing gets lost.');
+    throw fail(502, 'The CRM did not take that one: ' + (err.message || 'unknown error') + ', please use the email option so nothing gets lost.');
   }
 
   // Confirmation email to the visitor (SMS is off — see
