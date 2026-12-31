@@ -121,6 +121,14 @@
   .callbtn{display:inline-block;margin-top:14px;background:linear-gradient(135deg,var(--amber) 30%,var(--yellow));color:#fff;font-weight:900;text-decoration:none;padding:14px 24px;border-radius:12px;font-size:17px;text-transform:uppercase;letter-spacing:.03em;}
   /* film */
   .film video{width:100%;border-radius:12px;background:#000;display:block;}
+  /* share row */
+  .share-row{margin-top:26px;background:var(--panel);border:1px solid #323333;border-radius:14px;padding:16px 18px;}
+  .share-line{font-size:15px;color:#e8e9eb;}
+  .share-line strong{color:var(--yellow);}
+  .share-bar{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap;}
+  .share-url{flex:1;min-width:230px;background:var(--panel2);border:1px solid #323333;border-radius:10px;padding:11px 13px;font-size:14px;color:#fff;word-break:break-all;}
+  .share-btn{background:linear-gradient(135deg,var(--amber) 30%,var(--yellow));color:#fff;border:none;font-weight:900;font-size:14px;padding:12px 18px;border-radius:10px;cursor:pointer;text-transform:uppercase;letter-spacing:.03em;flex:none;}
+  .share-msg{color:#37d67a;font-size:13.5px;margin-top:9px;min-height:18px;}
   /* footer */
   footer{margin-top:40px;text-align:center;color:var(--grey);font-size:13px;}
   footer img{width:54px;height:54px;object-fit:contain;margin-bottom:8px;}
@@ -160,6 +168,16 @@
     <div id="board"><p class="empty">Reading the board…</p></div>
     <p class="board-note">Score = how complete the submission is, plus the reach the artist stated. Stated numbers, not verified. New entries appear within about a minute.</p>
   </section>
+
+  <!-- SHARE THE BOARD -->
+  <div class="share-row">
+    <p class="share-line"><strong>Send this board to someone.</strong> It is live proof, updated as entries land, and anyone can check it any time.</p>
+    <div class="share-bar">
+      <span class="share-url" id="boardUrl">https://rap-snacks.suddenimpactagency.io/live</span>
+      <button type="button" class="share-btn" id="copyBoardBtn">Copy the address</button>
+    </div>
+    <p class="share-msg" id="copyBoardMsg"></p>
+  </div>
 
   <!-- 3. ENTER: MAYA + FORM -->
   <section class="agent-card" id="talk">
@@ -449,6 +467,35 @@
       showConfirm(localRef, false);
     });
   });
+</script>
+<script>
+  // Share row: one tap copies the board address so a visitor can send
+  // the live board to anyone. Falls back to a manual copy helper on
+  // browsers without the clipboard call.
+  (function(){
+    var btn = document.getElementById('copyBoardBtn');
+    var urlEl = document.getElementById('boardUrl');
+    var msg = document.getElementById('copyBoardMsg');
+    if(!btn || !urlEl || !msg){ return; }
+    btn.addEventListener('click', function(){
+      var url = urlEl.textContent.replace(/\s+/g, '');
+      function done(){ msg.textContent = 'Copied. Whoever gets it sees this same board, live.'; }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = url;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); }
+        catch(err){ msg.textContent = 'Copy this address: ' + url; }
+        ta.remove();
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(done, fallback);
+      } else { fallback(); }
+    });
+  })();
 </script>
 </body>
 </html>
