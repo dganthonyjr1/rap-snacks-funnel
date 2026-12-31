@@ -12,6 +12,15 @@
  *   3. an opportunity in the SIA Prospecting pipeline at "New Prospect",
  *      named for the artist / business
  *
+ * Three doors, one writer:
+ *   type "artist" — Artist submission (bag pitch / We Got Next entry)
+ *   type "biz"    — Store / distributor inquiry
+ *   type "fan"    — Fan who scanned a bag (name, phone, email, city,
+ *                   favorite artist). A fan save whose interest field
+ *                   names FundKit or DISRUPT is written as its own note
+ *                   type (FundKit interest / DISRUPT Summit interest),
+ *                   never folded into another door.
+ *
  * After a successful save it also sends the visitor a themed
  * confirmation email in Rap Snacks' own brand colors through the
  * HighLevel conversations API (POST /conversations/messages). SMS
@@ -133,11 +142,15 @@ async function sendConfirmations({ token, contactId, type, ref, firstName, email
   const greeting = 'Hi ' + (firstName || 'there') + ',';
   const refCaption = type === 'biz'
     ? 'Your Rap Snacks demo inquiry reference'
-    : 'Your Rap Snacks demo submission reference';
+    : type === 'fan'
+      ? 'Your Rap Snacks fan signup reference'
+      : 'Your Rap Snacks demo submission reference';
   const bodyLine = type === 'biz'
     ? 'The team has your restock and sales inquiry in their system and reviews every real one. If it fits, the team reaches out on the contact info you gave.'
-    : 'The team has your submission in their system and reviews every real one. If it fits, the team reaches out on the contact info you gave.';
-  const thanksLine = type === 'biz' ? 'Thanks for reaching out.' : 'Thanks for stepping up.';
+    : type === 'fan'
+      ? 'You scanned the bag, and now the brand can actually reach you. When a new flavor drops, an artist bag lands, or Rap Snacks comes to your city, you hear it from the team on the contact info you gave.'
+      : 'The team has your submission in their system and reviews every real one. If it fits, the team reaches out on the contact info you gave.';
+  const thanksLine = type === 'biz' ? 'Thanks for reaching out.' : type === 'fan' ? 'Thanks for riding with the culture.' : 'Thanks for stepping up.';
   const textLine = 'This same confirmation can also arrive by text the moment your conversation ends — it just needs to be switched on.';
   const font = 'font-family:Arial,Helvetica,sans-serif;';
   const gradient = 'background-color:#dd8a0d;background:linear-gradient(135deg,#dd8a0d 30%,#e8c100);';
@@ -231,7 +244,8 @@ async function createIntake(data) {
   }
 
   data = data || {};
-  const type = s(data.type) === 'biz' ? 'biz' : 'artist';
+  const rawType = s(data.type);
+  const type = rawType === 'biz' ? 'biz' : rawType === 'fan' ? 'fan' : 'artist';
 
   let firstName = '', lastName = '', contactFullName = '', phone = '', email = '', city = '';
   let displayName = '', detailLines = [];
@@ -259,8 +273,45 @@ async function createIntake(data) {
       'Music links: ' + (s(data.music_links) || '-'),
       'Why you: ' + (s(data.why_you) || '-'),
     ];
+    // We Got Next entries carry two extra answers when Maya collected
+    // them: beat ownership and tour availability. Recorded only when
+    // present, so a plain bag pitch note stays exactly as before.
+    if (s(data.beat_owned)) detailLines.push('Beat ownership: ' + s(data.beat_owned));
+    if (s(data.availability)) detailLines.push('Availability: ' + s(data.availability));
     if (!displayName || !phone || !email) {
       throw fail(400, 'Missing a name, phone, or email — Nova would not let that slide either. Fill them in and send again.');
+    }
+  } else if (type === 'fan') {
+    // Fan door: a bag scan ends in capture, not just content. The form
+    // posts fan_* names; Maya's tool posts the shared names. Accept both.
+    const fanName = s(data.full_name) || s(data.fan_name) || s(data.real_name);
+    const parts = fanName.split(/\s+/).filter(Boolean);
+    firstName = parts[0] || '';
+    lastName = parts.slice(1).join(' ');
+    contactFullName = fanName;
+    phone = s(data.phone) || s(data.fan_phone);
+    email = s(data.email) || s(data.fan_email);
+    city = s(data.city) || s(data.fan_city);
+    displayName = fanName;
+    const interest = s(data.interest);
+    // FundKit and DISRUPT interest are their own note types, never
+    // folded into the plain fan signup.
+    const noteType = /fundkit/i.test(interest)
+      ? 'TYPE: FundKit interest (Rap Snacks demo funnel)'
+      : /disrupt/i.test(interest)
+        ? 'TYPE: DISRUPT Summit interest (Rap Snacks demo funnel)'
+        : 'TYPE: Fan — bag scan signup (Rap Snacks demo funnel)';
+    detailLines = [
+      noteType,
+      'Full name: ' + (fanName || '-'),
+      'City: ' + (city || '-'),
+      'Phone: ' + (phone || '-'),
+      'Email: ' + (email || '-'),
+      'Favorite artist: ' + (s(data.favorite_artist) || '-'),
+    ];
+    if (interest) detailLines.push('Interest: ' + interest);
+    if (!displayName || !phone || !email) {
+      throw fail(400, 'Missing your name, phone, or email — Maya would not let that slide either. Fill them in and send again.');
     }
   } else {
     const contactName = s(data.biz_contact);
