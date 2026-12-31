@@ -209,7 +209,7 @@
       </div>
 
       <button class="submit" type="submit" id="submitBtn">Send my submission</button>
-      <p class="fineprint">Sending saves your submission straight into the team's system. If that connection is ever down, sending opens your email app with it instead, so nothing gets lost.</p>
+      <p class="fineprint">Pressing send opens your email with everything filled in. Sending that email is what delivers your submission to the team.</p>
     </form>
 
     <div class="confirm" id="confirm">
@@ -291,7 +291,7 @@
       document.getElementById('refCode').textContent = ref;
       document.getElementById('summary').textContent = body + '\n\nReference: ' + ref;
       if(inSystem){
-        document.getElementById('confirmTail').textContent = 'The team has it in their system now. Nothing else to do. If it fits, the team reaches out on the contact info you gave.';
+        document.getElementById('confirmTail').textContent = 'One last step: tap the button below to send it to the team from your email. If it fits, the team reaches out on the contact info you gave.';
         mailtoBtn.style.display = 'none';
       } else {
         document.getElementById('confirmTail').textContent = 'One last step: tap the button below to send it to the team from your email. If it fits, the team reaches out on the contact info you gave.';
