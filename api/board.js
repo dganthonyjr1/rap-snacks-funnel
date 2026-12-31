@@ -107,11 +107,18 @@ function parseFollowers(noteBody, label) {
 function isTestData(entry) {
   const refNum = parseInt(String(entry.ref || '').replace(/\D/g, ''), 10);
   if (refNum >= TEST_REF_MIN && refNum <= TEST_REF_MAX) return true;
-  const hay = (entry.stage + ' ' + entry.realName + ' ' + entry.email).toLowerCase();
+  // Fan notes carry the name as "Full name" and store notes as
+  // "Business name", so those parsed names get the same test word
+  // check as the artist stage and real names.
+  const hay = (entry.stage + ' ' + entry.realName + ' ' + (entry.fullName || '') + ' ' + (entry.businessName || '') + ' ' + entry.email).toLowerCase();
   if (/\btest\b|testing|example/.test(hay)) return true;
   if (/@example\.(com|org|net)$/.test(entry.email.toLowerCase())) return true;
   const digits = String(entry.phone || '').replace(/\D/g, '');
   if (digits.indexOf('55501') !== -1) return true;
+  // The 555 9xx range is a test range too (the proof intakes used
+  // 555 900 numbers). In digits only form that is 5559 followed by
+  // any two digits.
+  if (/5559\d\d/.test(digits)) return true;
   return false;
 }
 
@@ -201,13 +208,31 @@ async function buildBoard(token, locationId) {
       citySet.add(s(entry.city).split(',')[0].trim().toLowerCase());
       artists.push({ stage: entry.stage, city: displayCity, group: group, score: scoreArtist(entry) });
     } else if (body.indexOf('TYPE: Store') !== -1) {
-      stores += 1;
+      const entry = {
+        stage: '',
+        realName: noteLine(body, 'Contact name'),
+        fullName: '',
+        businessName: noteLine(body, 'Business name'),
+        phone: noteLine(body, 'Phone'),
+        email: noteLine(body, 'Email'),
+        ref: noteLine(body, 'Reference'),
+      };
+      if (!isTestData(entry)) stores += 1;
     } else if (
       body.indexOf('TYPE: Fan') !== -1 ||
       body.indexOf('TYPE: FundKit interest') !== -1 ||
       body.indexOf('TYPE: DISRUPT Summit interest') !== -1
     ) {
-      fans += 1;
+      const entry = {
+        stage: '',
+        realName: '',
+        fullName: noteLine(body, 'Full name'),
+        businessName: '',
+        phone: noteLine(body, 'Phone'),
+        email: noteLine(body, 'Email'),
+        ref: noteLine(body, 'Reference'),
+      };
+      if (!isTestData(entry)) fans += 1;
     }
   }
 
