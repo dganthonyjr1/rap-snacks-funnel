@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Walk Your Company Twice — The Mirror — Rap Snacks (Working Sample)</title>
+<meta name="description" content="Working sample built for Rap Snacks by Sudden Impact Agency. The Mirror: walk Rap Snacks the way a fan, an artist, and a store meet it today — then walk the same doors running. Every problem on this page was verified on rapsnacks.net on December 31, 2026.">
+<style>
+  :root{
+    --black:#050505; --panel:#151718; --panel2:#1a1c20;
+    --yellow:#e8c100; --amber:#dd8a0d; --red:#d20000; --white:#ffffff; --grey:#919da9;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--black);color:var(--white);font-family:'Segoe UI',Arial,Helvetica,sans-serif;line-height:1.45;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px 56px;}
+  /* top bar */
+  .topbar{display:flex;align-items:center;gap:12px;padding:16px 0 6px;}
+  .topbar img{width:44px;height:44px;object-fit:contain;}
+  .topbar .sample{font-size:12.5px;color:var(--grey);letter-spacing:.04em;text-transform:uppercase;}
+  .topbar .sample strong{color:var(--white);}
+  /* hero */
+  .hero{text-align:center;padding:26px 0 8px;}
+  .kicker{display:inline-block;background:linear-gradient(135deg,var(--amber) 30%,var(--yellow));color:#fff;font-weight:800;letter-spacing:.14em;font-size:12px;padding:6px 14px;border-radius:999px;text-transform:uppercase;}
+  h1{font-family:Impact,'Arial Black','Segoe UI',sans-serif;font-size:clamp(40px,10vw,76px);line-height:.98;letter-spacing:.01em;text-transform:uppercase;margin:18px 0 6px;}
+  h1 .y{color:var(--yellow);} h1 .r{color:var(--red);}
+  .sub{max-width:640px;margin:10px auto 0;color:#e8e9eb;font-size:clamp(16px,4.4vw,19px);}
+  .sub strong{color:var(--yellow);}
+  /* live pulse */
+  .pulse{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:24px 0 4px;}
+  @media (max-width:640px){ .pulse{grid-template-columns:repeat(3,1fr);} }
+  .stat{background:var(--panel2);border:1px solid #323333;border-radius:12px;padding:12px 10px;text-align:center;}
+  .stat .num{font-family:Impact,'Arial Black',sans-serif;font-size:30px;color:var(--yellow);line-height:1;}
+  .stat .lbl{font-size:11.5px;color:var(--grey);letter-spacing:.05em;text-transform:uppercase;margin-top:5px;}
+  .live-line{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;color:var(--grey);font-size:13px;}
+  .dot{width:11px;height:11px;border-radius:50%;background:#37d67a;box-shadow:0 0 10px #37d67a;flex:none;animation:pulse 1.6s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+  .live-line strong{color:#37d67a;letter-spacing:.12em;}
+  /* section shells */
+  .card{background:var(--panel);border-radius:18px;padding:22px 18px;margin-top:30px;border:1px solid #323333;}
+  .card h2{font-family:Impact,'Arial Black',sans-serif;text-transform:uppercase;font-size:clamp(26px,6vw,34px);letter-spacing:.02em;}
+  .card h2 span{color:var(--yellow);}
+  .card .cp{color:var(--grey);font-size:14.5px;margin:6px 0 16px;}
+  /* the five stops */
+  .stop{margin-top:34px;}
+  .stop-head{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+  .stop-num{font-family:Impact,'Arial Black',sans-serif;font-size:30px;color:#050505;background:linear-gradient(135deg,var(--amber) 30%,var(--yellow));border-radius:10px;width:46px;height:46px;display:flex;align-items:center;justify-content:center;flex:none;}
+  .stop-head .st{font-family:Impact,'Arial Black',sans-serif;text-transform:uppercase;font-size:clamp(22px,5.4vw,30px);letter-spacing:.02em;line-height:1.05;}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #323333;border-radius:12px;overflow:hidden;}
+  @media (max-width:640px){ .pair{grid-template-columns:1fr;} }
+  .pair .way{padding:15px 16px;font-size:14.5px;}
+  .pair .his{background:#171114;color:#d8d8d8;}
+  .pair .run{background:var(--panel2);color:#e8e9eb;}
+  .pair .tag{display:block;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;}
+  .pair .his .tag{color:var(--red);}
+  .pair .run .tag{color:var(--yellow);}
+  .pair .quote{font-size:15px;line-height:1.5;}
+  .pair .cost{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.12);font-size:13.5px;color:#f0c9c9;}
+  .pair .cost b{color:#fff;}
+  .seelink{display:inline-block;margin-top:12px;color:var(--yellow);font-weight:800;font-size:13.5px;text-decoration:none;border-bottom:1px solid rgba(232,193,0,.5);padding-bottom:1px;}
+  .seelink:hover{border-bottom-color:var(--yellow);}
+  .doorbtn{display:inline-block;margin-top:12px;background:linear-gradient(135deg,var(--amber) 30%,var(--yellow));color:#fff;font-weight:900;text-decoration:none;padding:11px 18px;border-radius:10px;font-size:14px;text-transform:uppercase;letter-spacing:.03em;}
+  .arrow{display:flex;align-items:center;justify-content:center;color:var(--amber);font-family:Impact,'Arial Black',sans-serif;font-size:22px;padding:2px 0;}
+  @media (min-width:641px){ .arrow{display:none;} }
+  /* board summary */
+  .citygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px;}
+  @media (max-width:640px){ .citygrid{grid-template-columns:repeat(2,1fr);} }
+  .citycount{background:var(--panel2);border:1px solid #323333;border-radius:12px;padding:12px 10px;text-align:center;}
+  .citycount .n{font-family:Impact,'Arial Black',sans-serif;font-size:28px;color:var(--yellow);line-height:1;}
+  .citycount .c{font-size:12px;color:var(--grey);letter-spacing:.05em;text-transform:uppercase;margin-top:5px;}
+  .board-note{color:var(--grey);font-size:12.5px;margin-top:16px;text-align:center;}
+  /* agent */
+  .agent-card{background:var(--panel);border:2px solid var(--yellow);border-radius:18px;padding:14px;margin:30px 0 6px;box-shadow:0 0 0 4px rgba(232,193,0,.12), 0 18px 40px rgba(0,0,0,.55);}
+  .agent-head{display:flex;align-items:center;gap:10px;padding:2px 4px 12px;}
+  .agent-head .t{font-weight:800;font-size:17px;}
+  .agent-head .s{color:var(--grey);font-size:13px;}
+  anam-agent{display:block;width:100%;max-width:780px;margin:0 auto;aspect-ratio:3/2;height:auto;border-radius:12px;overflow:hidden;background:#000;}
+  .agent-note{text-align:center;color:var(--grey);font-size:13px;margin-top:10px;}
+  .agent-note strong{color:#fff;}
+  /* value / why / when */
+  .vlist{list-style:none;margin-top:6px;}
+  .vlist li{padding:9px 2px;border-bottom:1px solid #26282c;font-size:15.5px;display:flex;gap:10px;align-items:flex-start;}
+  .vlist li:last-child{border-bottom:none;}
+  .vlist .ck{color:var(--yellow);font-weight:900;flex:none;}
+  .vblock{margin-top:20px;}
+  .vblock h3{font-family:Impact,'Arial Black',sans-serif;text-transform:uppercase;font-size:21px;letter-spacing:.02em;color:var(--yellow);}
+  .vblock p{color:#e8e9eb;font-size:15px;margin-top:5px;}
+  .callbtn{display:inline-block;margin-top:14px;background:linear-gradient(135deg,var(--amber) 30%,var(--yellow));color:#fff;font-weight:900;text-decoration:none;padding:14px 24px;border-radius:12px;font-size:17px;text-transform:uppercase;letter-spacing:.03em;}
+  /* footer */
+  footer{margin-top:40px;text-align:center;color:var(--grey);font-size:13px;}
+  footer img{width:54px;height:54px;object-fit:contain;margin-bottom:8px;}
+  footer .run{color:#e8e9eb;font-size:15px;font-weight:800;}
+  footer .call{color:#e8e9eb;font-size:14px;margin-top:6px;}
+  footer .call a{color:var(--yellow);font-weight:800;text-decoration:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <img src="sia-logo-main.png" alt="Sudden Impact Agency logo">
+    <div class="sample">Working sample built for <strong>Rap Snacks</strong> by <strong>Sudden Impact Agency</strong></div>
+  </div>
+
+  <!-- 1. TOP -->
+  <section class="hero">
+    <span class="kicker">The Mirror · Rap Snacks</span>
+    <h1>Walk your company <span class="y">twice.</span></h1>
+    <p class="sub">First the way a fan, an artist, and a store meet Rap Snacks today. Then the same walk, <strong>running</strong>. Every problem below was checked on rapsnacks.net itself on December 31, 2026 — each stop links to the real page, so you can see it on your own site before you take our word for any of it.</p>
+  </section>
+
+  <div class="pulse">
+    <div class="stat"><div class="num" id="stSubmissions">–</div><div class="lbl">Submissions in</div></div>
+    <div class="stat"><div class="num" id="stFans">–</div><div class="lbl">Fans captured</div></div>
+    <div class="stat"><div class="num" id="stStores">–</div><div class="lbl">Stores asking</div></div>
+  </div>
+  <div class="live-line"><span class="dot"></span><span><strong>LIVE</strong> · this page reads the real board · <span id="updatedAt">reading the board…</span></span></div>
+
+  <!-- 2. THE FIVE STOPS -->
+
+  <div class="stop">
+    <div class="stop-head"><div class="stop-num">1</div><div class="st">A fan scans a bag</div></div>
+    <div class="pair">
+      <div class="way his">
+        <span class="tag">His way — today</span>
+        <p class="quote">The back-of-bag scan pays off in content — artist messages, music, interviews — and then it ends. Nothing in it captures a name, a phone, or an email, offers a reorder, or starts any follow-up. The homepage promises “EVERY BAG IS SCANNABLE,” and sends that experience out to 360s.world — a platform Rap Snacks does not own.</p>
+        <p class="cost"><b>The cost:</b> millions of bags scan into a dead end. The fan gets content. Rap Snacks gets nothing it can ever use again — no way to announce the next drop to the people already holding the product.</p>
+        <a class="seelink" href="https://www.rapsnacks.net/" target="_blank" rel="noopener">See it on your own site</a>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="way run">
+        <span class="tag">It running</span>
+        <p class="quote">The scan lands on a fan door that takes the fan's name, phone, email, and city — on file in the team's system and confirmed by email in about a minute. The next drop reaches that fan instead of passing them by.</p>
+        <a class="doorbtn" href="/#form">Walk through the fan door</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="stop">
+    <div class="stop-head"><div class="stop-num">2</div><div class="st">An artist enters We Got Next</div></div>
+    <div class="pair">
+      <div class="way his">
+        <span class="tag">His way — today</span>
+        <p class="quote">We Got Next submissions run on one raw email address — blockworktv@rapsnacks.net — 25 artists per city, the rules in a carousel slide. The comment threads fill with “How I sign up??” and the brand answers by posting the email address again. No form. No confirmation. No score. No status for anyone who is not picked.</p>
+        <p class="cost"><b>The cost:</b> the next Lil Baby competes with spam in an inbox, and every artist who hears nothing tells ten others the door is fake.</p>
+        <a class="seelink" href="https://www.instagram.com/officialrapsnacks/" target="_blank" rel="noopener">See it on your own site</a>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="way run">
+        <span class="tag">It running</span>
+        <p class="quote">The artist talks to Maya or sends the form, gets scored on what they submitted, and appears on the live board by city — with a reference number in hand and a confirmation by email in about a minute.</p>
+        <a class="doorbtn" href="/live">See the live board</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="stop">
+    <div class="stop-head"><div class="stop-num">3</div><div class="st">A store wants to stock Rap Snacks</div></div>
+    <div class="pair">
+      <div class="way his">
+        <span class="tag">His way — today</span>
+        <p class="quote">A distributor application page exists — last touched on April 6, 2022, not linked from the homepage, and opened today it renders a header, a footer, and nothing in between. No form. No content. And there is no store or stocking inquiry door anywhere else on the site: a store owner gets a phone number and the same generic contact form as everyone else.</p>
+        <p class="cost"><b>The cost:</b> the one door a distributor is supposed to walk through shows them a blank page, and the inquiry, when it comes, is captured nowhere and worked by nobody.</p>
+        <a class="seelink" href="https://www.rapsnacks.net/pages/distributor-application" target="_blank" rel="noopener">See it on your own site</a>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="way run">
+        <span class="tag">It running</span>
+        <p class="quote">The store door takes the business, the location, and the contact, and files it in the team's system with a reference number — ready for a sales conversation instead of lost in a mailbox.</p>
+        <a class="doorbtn" href="/#form">Walk through the store door</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="stop">
+    <div class="stop-head"><div class="stop-num">4</div><div class="st">A buyer tries to shop the offers</div></div>
+    <div class="pair">
+      <div class="way his">
+        <span class="tag">His way — today</span>
+        <p class="quote">Open the Special Offer page today and the entire body of the page is two words: “undefined / undefined.” The 6 Pack Offer page is broken the same way. Behind them, at least seven more cloned offer pages from 2022 are still live and indexed, promising campaigns the company forgot it made.</p>
+        <p class="cost"><b>The cost:</b> a page built to sell shows visitors a programming error. Anyone who lands there learns the store is unattended.</p>
+        <a class="seelink" href="https://www.rapsnacks.net/pages/special-offer" target="_blank" rel="noopener">See it on your own site</a>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="way run">
+        <span class="tag">It running</span>
+        <p class="quote">On the live page the product sells around the clock: real products at their real prices, and every buy button goes straight to the real product page on rapsnacks.net, where Rap Snacks sells and ships it.</p>
+        <a class="doorbtn" href="/live">Shop it running</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="stop">
+    <div class="stop-head"><div class="stop-num">5</div><div class="st">A customer needs help</div></div>
+    <div class="pair">
+      <div class="way his">
+        <span class="tag">His way — today</span>
+        <p class="quote">Help is two public mailboxes and a phone number — customer@rapsnacks.net, customerservice@rapsnacks.net, 833-RAPSNACKS — with no response time promised anywhere, no chat, and no tracking. The site's one contact form is a single generic box: a store buyer, an artist, a fan with an allergy question, and a partner all type into the same box.</p>
+        <p class="cost"><b>The cost:</b> everything arrives equal, so nothing gets worked by priority. Every hour a fan, a store, or a buyer waits is a leak — and an allergy question travels the same road as a coupon question.</p>
+        <a class="seelink" href="https://www.rapsnacks.net/pages/contact-us" target="_blank" rel="noopener">See it on your own site</a>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="way run">
+        <span class="tag">It running</span>
+        <p class="quote">Maya answers on the page in seconds, day or night, and takes the whole intake in one conversation — who you are, what you need, and how to reach you. Nothing waits on an inbox. She is standing right below this stop.</p>
+        <a class="doorbtn" href="#maya">Ask Maya</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. THE BOARD, LIVE -->
+  <section class="card" id="boardCard">
+    <h2>The board, <span>live</span></h2>
+    <p class="cp">We Got Next submissions by city, read from the real board right now. This is not a screenshot — the numbers below refresh on their own, and the door into the full board is open.</p>
+    <div class="citygrid" id="cityCounts">
+      <div class="citycount"><div class="n">–</div><div class="c">Atlanta</div></div>
+      <div class="citycount"><div class="n">–</div><div class="c">Philadelphia</div></div>
+      <div class="citycount"><div class="n">–</div><div class="c">New York</div></div>
+      <div class="citycount"><div class="n">–</div><div class="c">Detroit</div></div>
+      <div class="citycount"><div class="n">–</div><div class="c">Chicago</div></div>
+      <div class="citycount"><div class="n">–</div><div class="c">Miami</div></div>
+    </div>
+    <p style="text-align:center;margin-top:18px;"><a class="doorbtn" href="/live">Open the full live board</a></p>
+    <p class="board-note">Only a stage name and a city ever show on the board. Phone numbers and emails stay in the team's system, never on a public page.</p>
+  </section>
+
+  <!-- 4. MAYA -->
+  <section class="agent-card" id="maya">
+    <div class="agent-head">
+      <span class="dot"></span>
+      <div>
+        <div class="t">Do not take our word for any of this. Ask her.</div>
+        <div class="s">Maya is live. Tap her and talk — voice or type. Fan, artist, or store, she takes the whole intake.</div>
+      </div>
+    </div>
+    <anam-agent agent-id="564d58ea-09f1-4fa9-b351-f22b9d94c917" layout="inline"></anam-agent>
+    <p class="agent-note">She is the same host running the doors on this funnel — <strong>not a recording, not a mockup</strong>.</p>
+  </section>
+
+  <!-- 5. CLOSE -->
+  <section class="card">
+    <h2>What is already <span>running</span></h2>
+    <ul class="vlist">
+      <li><span class="ck">▸</span><span>Every bag scan captured, a name on file instead of content that ends.</span></li>
+      <li><span class="ck">▸</span><span>Artist submissions scored and ranked on a live board, instead of sitting in an inbox.</span></li>
+      <li><span class="ck">▸</span><span>Fans and stores answered in seconds, day or night.</span></li>
+      <li><span class="ck">▸</span><span>Follow up that never forgets a name.</span></li>
+      <li><span class="ck">▸</span><span>Product selling around the clock, on the live page and on the store it links to.</span></li>
+    </ul>
+    <p style="margin-top:14px;font-size:15px;color:#e8e9eb;">We consult on automating the bottlenecks in a business, with systems built custom for how the team actually works. What is for sale here is results, not technology.</p>
+
+    <div class="vblock">
+      <h3>Why we built it before asking</h3>
+      <p>We open conversations with results. This board, this host, and these doors were built and proven live before any pitch was sent. Everyone else in that inbox sent words. Talk is cheap. Results speak.</p>
+    </div>
+
+    <div class="vblock">
+      <h3>When to move: today</h3>
+      <p>Submissions for 2027 are open right now and the board above is filling in real time. Twenty minutes with Don settles how this runs for Rap Snacks from here. Call Michelle and she books it.</p>
+      <a class="callbtn" href="tel:+13026183977">Call Michelle — (302) 618-3977</a>
+    </div>
+  </section>
+
+  <footer>
+    <img src="sia-logo-main.png" alt="Sudden Impact Agency logo">
+    <div class="run">Running live now by Sudden Impact Agency.</div>
+    <div style="margin-top:6px;">Working sample built for Rap Snacks by Sudden Impact Agency. This is a demonstration page, not an official Rap Snacks website. Every problem quoted on this page was verified on rapsnacks.net on December 31, 2026, and is documented in a full 34-point audit.</div>
+    <div class="call">Want a system like this answering for your business? Call Michelle at <a href="tel:+13026183977">(302) 618-3977</a></div>
+  </footer>
+
+</div>
+
+<script src="https://unpkg.com/@anam-ai/agent-widget"></script>
+<script>
+  function esc(v){
+    return String(v == null ? '' : v)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  var BOARD_CITIES = ['Atlanta', 'Philadelphia', 'New York', 'Detroit', 'Chicago', 'Miami'];
+
+  function renderMirror(data){
+    document.getElementById('stSubmissions').textContent = data.totals.submissions;
+    document.getElementById('stFans').textContent = data.totals.fans;
+    document.getElementById('stStores').textContent = data.totals.stores;
+    var when = new Date(data.updatedAt);
+    document.getElementById('updatedAt').textContent = 'last read ' + when.toLocaleTimeString();
+
+    var counts = {};
+    data.groups.forEach(function(g){ counts[g.city] = g.entries.length; });
+    var html = '';
+    BOARD_CITIES.forEach(function(city){
+      html += '<div class="citycount"><div class="n">' + (counts[city] || 0) + '</div><div class="c">' + esc(city) + '</div></div>';
+    });
+    if(counts['Everywhere else']){
+      html += '<div class="citycount"><div class="n">' + counts['Everywhere else'] + '</div><div class="c">Everywhere else</div></div>';
+    }
+    document.getElementById('cityCounts').innerHTML = html;
+  }
+
+  function loadBoard(){
+    fetch('/api/board', { headers: { 'Accept': 'application/json' } })
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        if(data && data.ok){ renderMirror(data); }
+        else { document.getElementById('updatedAt').textContent = 'board is warming up, retrying…'; }
+      })
+      .catch(function(){
+        document.getElementById('updatedAt').textContent = 'reconnecting…';
+      });
+  }
+  loadBoard();
+  setInterval(loadBoard, 30000);
+</script>
+</body>
+</html>
