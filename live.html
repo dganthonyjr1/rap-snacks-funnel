@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>We Got Next — LIVE — Rap Snacks Artist Submissions Board (Working Sample)</title>
+<meta name="description" content="Working sample built for Rap Snacks by Sudden Impact Agency. The live We Got Next board: real artist submissions, scored and ranked by city, with Maya taking entries now.">
+<style>
+  :root{
+    --black:#050505; --panel:#151718; --panel2:#1a1c20;
+    --yellow:#e8c100; --amber:#dd8a0d; --red:#d20000; --white:#ffffff; --grey:#919da9;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--black);color:var(--white);font-family:'Segoe UI',Arial,Helvetica,sans-serif;line-height:1.45;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px 56px;}
+  /* top bar */
+  .topbar{display:flex;align-items:center;gap:12px;padding:16px 0 6px;}
+  .topbar img{width:44px;height:44px;object-fit:contain;}
+  .topbar .sample{font-size:12.5px;color:var(--grey);letter-spacing:.04em;text-transform:uppercase;}
+  .topbar .sample strong{color:var(--white);}
+  /* hero */
+  .hero{text-align:center;padding:26px 0 8px;}
+  .kicker{display:inline-block;background:linear-gradient(135deg,var(--amber) 30%,var(--yellow));color:#fff;font-weight:800;letter-spacing:.14em;font-size:12px;padding:6px 14px;border-radius:999px;text-transform:uppercase;}
+  h1{font-family:Impact,'Arial Black','Segoe UI',sans-serif;font-size:clamp(44px,11vw,84px);line-height:.98;letter-spacing:.01em;text-transform:uppercase;margin:18px 0 6px;}
+  h1 .y{color:var(--yellow);} h1 .r{color:var(--red);}
+  .sub{max-width:620px;margin:10px auto 0;color:#e8e9eb;font-size:clamp(16px,4.4vw,19px);}
+  .sub strong{color:var(--yellow);}
+  /* live pulse */
+  .pulse{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:24px 0 4px;}
+  @media (max-width:640px){ .pulse{grid-template-columns:repeat(2,1fr);} }
+  .stat{background:var(--panel2);border:1px solid #323333;border-radius:12px;padding:12px 10px;text-align:center;}
+  .stat .num{font-family:Impact,'Arial Black',sans-serif;font-size:30px;color:var(--yellow);line-height:1;}
+  .stat .lbl{font-size:11.5px;color:var(--grey);letter-spacing:.05em;text-transform:uppercase;margin-top:5px;}
+  .live-line{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;color:var(--grey);font-size:13px;}
+  .dot{width:11px;height:11px;border-radius:50%;background:#37d67a;box-shadow:0 0 10px #37d67a;flex:none;animation:pulse 1.6s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+  .live-line strong{color:#37d67a;letter-spacing:.12em;}
+  /* section shells */
+  .card{background:var(--panel);border-radius:18px;padding:22px 18px;margin-top:30px;border:1px solid #323333;}
+  .card h2{font-family:Impact,'Arial Black',sans-serif;text-transform:uppercase;font-size:clamp(26px,6vw,34px);letter-spacing:.02em;}
+  .card h2 span{color:var(--yellow);}
+  .card .cp{color:var(--grey);font-size:14.5px;margin:6px 0 16px;}
+  /* board */
+  .city{margin-top:18px;}
+  .city-head{display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px solid var(--amber);padding-bottom:6px;}
+  .city-head .cn{font-family:Impact,'Arial Black',sans-serif;font-size:22px;text-transform:uppercase;letter-spacing:.03em;}
+  .city-head .cc{color:var(--grey);font-size:13px;}
+  .entry{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid #26282c;}
+  .entry:last-child{border-bottom:none;}
+  .entry .rank{font-family:Impact,'Arial Black',sans-serif;color:var(--amber);font-size:18px;width:30px;flex:none;text-align:right;}
+  .entry .who{flex:1;min-width:0;}
+  .entry .stage{font-weight:800;font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .entry .ct{color:var(--grey);font-size:13px;}
+  .entry .score{flex:none;background:linear-gradient(135deg,var(--amber) 30%,var(--yellow));color:#fff;font-weight:900;font-size:14px;border-radius:999px;padding:5px 12px;}
+  .empty{color:var(--grey);font-size:14px;padding:12px 4px;}
+  .board-note{color:var(--grey);font-size:12.5px;margin-top:16px;text-align:center;}
+  /* agent */
+  .agent-card{background:var(--panel);border:2px solid var(--yellow);border-radius:18px;padding:14px;margin:30px 0 6px;box-shadow:0 0 0 4px rgba(232,193,0,.12), 0 18px 40px rgba(0,0,0,.55);}
+  .agent-head{display:flex;align-items:center;gap:10px;padding:2px 4px 12px;}
+  .agent-head .t{font-weight:800;font-size:17px;}
+  .agent-head .s{color:var(--grey);font-size:13px;}
+  anam-agent{display:block;width:100%;max-width:780px;margin:0 auto;aspect-ratio:3/2;height:auto;border-radius:12px;overflow:hidden;background:#000;}
+  .agent-note{text-align:center;color:var(--grey);font-size:13px;margin-top:10px;}
+  .agent-note strong{color:#fff;}
+  .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:left;}
+  .sstep{background:var(--panel2);border-radius:10px;padding:9px 10px;font-size:12.5px;font-weight:700;line-height:1.3;display:flex;gap:7px;align-items:flex-start;}
+  .sstep .sn{font-family:Impact,'Arial Black',sans-serif;color:var(--yellow);font-size:15px;line-height:1.2;flex:none;}
+  .strip-line{margin-top:10px;text-align:center;font-size:13.5px;color:#e8e9eb;}
+  .strip-line strong{color:var(--yellow);}
+  /* form */
+  label{display:block;font-size:13px;font-weight:700;letter-spacing:.03em;margin:14px 0 5px;color:#e8e9eb;}
+  label i{color:var(--red);font-style:normal;}
+  input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #323333;background:#151718;color:#fff;font-size:16px;font-family:inherit;}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--yellow);border-color:var(--yellow);}
+  textarea{min-height:96px;resize:vertical;}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  @media (max-width:560px){ .row{grid-template-columns:1fr;} }
+  .submit{width:100%;margin-top:22px;background:linear-gradient(135deg,var(--amber) 30%,var(--yellow));color:#fff;border:none;font-weight:900;font-size:18px;letter-spacing:.03em;padding:15px;border-radius:12px;cursor:pointer;text-transform:uppercase;}
+  .submit:active{transform:scale(.99);}
+  .fineprint{color:var(--grey);font-size:12.5px;margin-top:12px;text-align:center;}
+  .board-line{margin-top:10px;text-align:center;font-size:14px;color:#e8e9eb;}
+  .board-line strong{color:var(--yellow);}
+  .consent{display:flex;gap:10px;align-items:flex-start;margin-top:20px;background:var(--panel2);border:1px solid #323333;border-radius:10px;padding:12px 14px;}
+  .consent input{width:auto;margin-top:3px;flex:none;accent-color:var(--yellow);}
+  .consent label{display:inline;margin:0;font-size:13.5px;font-weight:600;letter-spacing:0;color:#e8e9eb;line-height:1.4;cursor:pointer;}
+  .confirm{display:none;background:#0f2417;border:1px solid #37d67a;border-radius:14px;padding:20px;margin-top:22px;}
+  .confirm h3{color:#37d67a;font-size:20px;margin-bottom:6px;}
+  .confirm p{font-size:14.5px;color:#e8e9eb;}
+  .confirm .ref{font-weight:900;color:var(--yellow);letter-spacing:.05em;}
+  .confirm a.send{display:inline-block;margin-top:14px;background:linear-gradient(135deg,var(--amber) 30%,var(--yellow));color:#fff;font-weight:900;text-decoration:none;padding:12px 18px;border-radius:10px;}
+  .confirm pre{white-space:pre-wrap;background:#050505;border:1px solid #323333;border-radius:10px;padding:12px;margin-top:12px;font-size:13px;color:#d8d8d8;max-height:240px;overflow:auto;}
+  /* shop */
+  .shop{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+  @media (max-width:560px){ .shop{grid-template-columns:1fr;} }
+  .prod{background:var(--panel2);border:1px solid #323333;border-radius:14px;padding:14px;text-align:center;}
+  .prod img{width:100%;height:180px;object-fit:contain;background:#0b0b0b;border-radius:10px;}
+  .prod .pn{font-weight:800;font-size:16px;margin-top:10px;}
+  .prod .pp{color:var(--yellow);font-weight:900;font-size:17px;margin-top:3px;}
+  .prod a.buy{display:inline-block;margin-top:10px;background:linear-gradient(135deg,var(--amber) 30%,var(--yellow));color:#fff;font-weight:900;text-decoration:none;padding:11px 22px;border-radius:10px;text-transform:uppercase;font-size:14px;letter-spacing:.03em;}
+  /* door strips */
+  .biz{margin:26px 0 0;background:linear-gradient(90deg,rgba(221,138,13,.16),rgba(232,193,0,.12));border:1px solid rgba(232,193,0,.35);border-radius:14px;padding:16px 18px;font-size:15px;}
+  .biz strong{color:var(--yellow);}
+  .biz a{color:var(--yellow);font-weight:800;}
+  /* fix story */
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:14px;border:1px solid #323333;border-radius:12px;overflow:hidden;}
+  @media (max-width:640px){ .pair{grid-template-columns:1fr;} }
+  .pair .was{background:#171114;padding:13px 15px;font-size:14.5px;color:#d8d8d8;}
+  .pair .now{background:var(--panel2);padding:13px 15px;font-size:14.5px;color:#e8e9eb;}
+  .pair .tag{display:block;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px;}
+  .pair .was .tag{color:var(--red);}
+  .pair .now .tag{color:var(--yellow);}
+  /* value / why / when */
+  .vlist{list-style:none;margin-top:6px;}
+  .vlist li{padding:9px 2px;border-bottom:1px solid #26282c;font-size:15.5px;display:flex;gap:10px;align-items:flex-start;}
+  .vlist li:last-child{border-bottom:none;}
+  .vlist .ck{color:var(--yellow);font-weight:900;flex:none;}
+  .vblock{margin-top:20px;}
+  .vblock h3{font-family:Impact,'Arial Black',sans-serif;text-transform:uppercase;font-size:21px;letter-spacing:.02em;color:var(--yellow);}
+  .vblock p{color:#e8e9eb;font-size:15px;margin-top:5px;}
+  .callbtn{display:inline-block;margin-top:14px;background:linear-gradient(135deg,var(--amber) 30%,var(--yellow));color:#fff;font-weight:900;text-decoration:none;padding:14px 24px;border-radius:12px;font-size:17px;text-transform:uppercase;letter-spacing:.03em;}
+  /* film */
+  .film video{width:100%;border-radius:12px;background:#000;display:block;}
+  /* footer */
+  footer{margin-top:40px;text-align:center;color:var(--grey);font-size:13px;}
+  footer img{width:54px;height:54px;object-fit:contain;margin-bottom:8px;}
+  footer .run{color:#e8e9eb;font-size:15px;font-weight:800;}
+  footer .call{color:#e8e9eb;font-size:14px;margin-top:6px;}
+  footer .call strong{color:var(--yellow);}
+  footer .call a{color:var(--yellow);font-weight:800;text-decoration:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <img src="sia-logo-main.png" alt="Sudden Impact Agency logo">
+    <div class="sample">Working sample built for <strong>Rap Snacks</strong> by <strong>Sudden Impact Agency</strong></div>
+  </div>
+
+  <!-- 1. HEADER + LIVE PULSE -->
+  <section class="hero">
+    <span class="kicker">Artist Submissions Are Open · 2027</span>
+    <h1>We Got <span class="y">Next</span> <span class="r">— Live</span></h1>
+    <p class="sub">This is not a mockup. Submissions are open right now, every real entry lands on the board below the moment it comes in, and <strong>Maya is taking entries live</strong> further down this page.</p>
+  </section>
+
+  <div class="pulse">
+    <div class="stat"><div class="num" id="stSubmissions">–</div><div class="lbl">Submissions in</div></div>
+    <div class="stat"><div class="num" id="stCities">–</div><div class="lbl">Cities in</div></div>
+    <div class="stat"><div class="num" id="stFans">–</div><div class="lbl">Fans captured</div></div>
+    <div class="stat"><div class="num" id="stStores">–</div><div class="lbl">Stores asking</div></div>
+  </div>
+  <div class="live-line"><span class="dot"></span><span><strong>LIVE</strong> · board updates on its own · <span id="updatedAt">reading the board…</span></span></div>
+
+  <!-- 2. THE BOARD -->
+  <section class="card" id="boardCard">
+    <h2>The <span>Board</span></h2>
+    <p class="cp">Real submissions, ranked by city. Only a stage name and a city ever show here. Phone numbers and emails stay in the team's system, never on this page.</p>
+    <div id="board"><p class="empty">Reading the board…</p></div>
+    <p class="board-note">Score = how complete the submission is, plus the reach the artist stated. Stated numbers, not verified. New entries appear within about a minute.</p>
+  </section>
+
+  <!-- 3. ENTER: MAYA + FORM -->
+  <section class="agent-card" id="talk">
+    <div class="agent-head">
+      <span class="dot"></span>
+      <div>
+        <div class="t">Maya is live. Tap her and talk.</div>
+        <div class="s">Voice or type. She interviews you like a real submissions desk.</div>
+      </div>
+    </div>
+    <anam-agent agent-id="564d58ea-09f1-4fa9-b351-f22b9d94c917" layout="inline"></anam-agent>
+    <div class="strip">
+      <div class="sstep"><span class="sn">1</span><span>Talk to Maya</span></div>
+      <div class="sstep"><span class="sn">2</span><span>She collects everything</span></div>
+      <div class="sstep"><span class="sn">3</span><span>You land on the board</span></div>
+    </div>
+    <p class="strip-line">Your confirmation lands <strong>by email inside a minute</strong>, and your stage name and city appear on the live board above.</p>
+    <p class="agent-note">Have your <strong>stage name, city, phone, email, socials and music links</strong> ready. Maya collects all of it before your submission counts.</p>
+  </section>
+
+  <section class="card" id="form">
+    <h2>Prefer to type it? <span>Send the form.</span></h2>
+    <p class="cp">Same questions Maya asks, in writing. Fill it all in. Half a submission does not count.</p>
+    <p class="board-line"><strong>Your stage name and city appear on the live board.</strong> Nothing else about you ever shows in public.</p>
+
+    <form id="intake" novalidate>
+      <div class="row">
+        <div><label>Stage name <i>*</i></label><input name="stage_name" autocomplete="off"></div>
+        <div><label>Real name <i>*</i></label><input name="real_name" autocomplete="name"></div>
+      </div>
+      <div class="row">
+        <div><label>City <i>*</i></label><input name="city" autocomplete="address-level2"></div>
+        <div><label>Phone <i>*</i></label><input name="phone" type="tel" autocomplete="tel"></div>
+      </div>
+      <label>Email <i>*</i></label><input name="email" type="email" autocomplete="email">
+      <div class="row">
+        <div><label>Instagram handle</label><input name="ig_handle" placeholder="@yourhandle"></div>
+        <div><label>Instagram followers</label><input name="ig_followers" inputmode="numeric" placeholder="e.g. 25000"></div>
+      </div>
+      <div class="row">
+        <div><label>TikTok handle</label><input name="tt_handle" placeholder="@yourhandle"></div>
+        <div><label>TikTok followers</label><input name="tt_followers" inputmode="numeric" placeholder="e.g. 80000"></div>
+      </div>
+      <label>Other socials (YouTube, X, Twitch, with followers)</label><input name="other_socials">
+      <label>Music links (Spotify, Apple Music, YouTube, SoundCloud) <i>*</i></label><textarea name="music_links" placeholder="Paste your links, one per line"></textarea>
+      <label>Why you? Why does your face belong on the bag? <i>*</i></label><textarea name="why_you" placeholder="Your city, your fans, your story. What happens when your people see you on that bag?"></textarea>
+
+      <div class="consent">
+        <input type="checkbox" id="smsConsent" name="sms_consent" value="yes">
+        <label for="smsConsent">Text me at this number about drops and events. Msg and data rates may apply. Reply STOP to end.</label>
+      </div>
+
+      <button class="submit" type="submit" id="submitBtn">Send my submission</button>
+      <p class="fineprint">Sending saves your submission straight into the team's system and puts you on the board. If that connection is ever down, sending opens your email app with it instead, so nothing gets lost.</p>
+    </form>
+
+    <div class="confirm" id="confirm">
+      <h3>You are in.</h3>
+      <p>Your submission reference is <span class="ref" id="refCode"></span>. <span id="confirmTail">One last step: tap the button below to send it to the team from your email. If it fits, the team reaches out on the contact info you gave.</span></p>
+      <a class="send" id="mailtoBtn" href="#">Send it to the team</a>
+      <pre id="summary"></pre>
+    </div>
+  </section>
+
+  <!-- 4. SELL THE PRODUCT -->
+  <section class="card">
+    <h2>The Official Snack of <span>Hip-Hop</span></h2>
+    <p class="cp">The product sells here too, around the clock. Every button goes straight to the real product page on rapsnacks.net, where Rap Snacks sells and ships it.</p>
+    <div class="shop">
+      <div class="prod">
+        <img src="https://cdn.shopify.com/s/files/1/0024/2837/1017/files/1_10_25_2.png?v=1795122307" alt="Rap Snacks Lil Baby All In Flavor Chips">
+        <div class="pn">Lil Baby — All In Chips</div>
+        <div class="pp">from $1.50</div>
+        <a class="buy" href="https://www.rapsnacks.net/products/rap-snacks-all-in-flavor-chips-1-5oz-bags" target="_blank" rel="noopener">Shop</a>
+      </div>
+      <div class="prod">
+        <img src="https://cdn.shopify.com/s/files/1/0024/2837/1017/files/5_eaa6023f-5806-42d8-a89f-9bd999d2c9a0.png?v=1793042656" alt="Rap Snacks Big Back Honey Buns Box, 6-pack">
+        <div class="pn">Big Back Honey Buns Box (6-pack)</div>
+        <div class="pp">$16.99</div>
+        <a class="buy" href="https://www.rapsnacks.net/products/rap-snacks-big-back-honey-buns-box-6-pack" target="_blank" rel="noopener">Shop</a>
+      </div>
+      <div class="prod">
+        <img src="https://cdn.shopify.com/s/files/1/0024/2837/1017/products/noodles-masterp2.png?v=1605214341" alt="Rap Snacks Master P Creamy Chicken Gumbo Icon Ramen Noodles">
+        <div class="pn">Icon Ramen — Master P Gumbo Cup</div>
+        <div class="pp">$2.50</div>
+        <a class="buy" href="https://www.rapsnacks.net/products/rap-snacks-creamy-chicken-gumbo-ramen-master-p-2-25oz-cup" target="_blank" rel="noopener">Shop</a>
+      </div>
+      <div class="prod">
+        <img src="https://cdn.shopify.com/s/files/1/0024/2837/1017/files/rap-snacks-oowee-wildberry-gummy-worms-6-pack-2000x2000.jpg?v=1789414751" alt="Rap Snacks Oowee Wildberry Gummy Worms, 6-pack">
+        <div class="pn">Oowee Wildberry Gummy Worms (6-pack)</div>
+        <div class="pp">$6.00</div>
+        <a class="buy" href="https://www.rapsnacks.net/products/rap-snacks-oowee-wildberry-gummy-worms-6-pack-1" target="_blank" rel="noopener">Shop</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FAN DOOR STRIP -->
+  <div class="biz"><strong>Scanned a bag?</strong> The artist on the bag is the show. This is the other half: tell Maya you scanned a bag, or use the fan door on the main page, and the next drop reaches you instead of passing you by. Content is never the end of a scan here. Capture is. <a href="/#form">Use the fan door</a></div>
+
+  <!-- 6. WHAT WAS BROKEN / WHAT IS RUNNING NOW -->
+  <section class="card">
+    <h2>What was broken. <span>What is running now.</span></h2>
+    <p class="cp">Every problem on the left is real, and every fix on the right is live on this page and this funnel right now. Not promised. Running.</p>
+
+    <div class="pair">
+      <div class="was"><span class="tag">Was</span>A fan scans a bag, watches content, and is gone. No name captured, no follow up.</div>
+      <div class="now"><span class="tag">Now</span>The fan door turns a scan into a name, phone, email, and city on file, confirmed by email in about a minute.</div>
+    </div>
+    <div class="pair">
+      <div class="was"><span class="tag">Was</span>We Got Next runs on raw email and open comments. No form, no score, no ranking.</div>
+      <div class="now"><span class="tag">Now</span>Submissions come through Maya or the form, get scored, and rank live on the board at the top of this page.</div>
+    </div>
+    <div class="pair">
+      <div class="was"><span class="tag">Was</span>A store that wants to stock Rap Snacks has no door at all.</div>
+      <div class="now"><span class="tag">Now</span>The store door takes the business, the location, and the contact, and files it in the team's system with a reference number.</div>
+    </div>
+    <div class="pair">
+      <div class="was"><span class="tag">Was</span>Service is two mailboxes and a phone number. Every answer waits on a human inbox.</div>
+      <div class="now"><span class="tag">Now</span>Maya answers on this page in seconds, day or night, and takes the whole intake in one conversation.</div>
+    </div>
+    <div class="pair">
+      <div class="was"><span class="tag">Was</span>Capture lives on rented doors, a text list and a link page owned by somebody else.</div>
+      <div class="now"><span class="tag">Now</span>Capture runs on doors built for Rap Snacks, and every name lands in one system instead of scattered rented ones.</div>
+    </div>
+  </section>
+
+  <!-- 7. VALUE / WHY WE BUILT IT FIRST / WHEN TO MOVE -->
+  <section class="card">
+    <h2>What this does for <span>Rap Snacks</span></h2>
+    <ul class="vlist">
+      <li><span class="ck">▸</span><span>Every bag scan captured, a name on file instead of content that ends.</span></li>
+      <li><span class="ck">▸</span><span>Artist submissions scored and ranked, instead of sitting in an inbox.</span></li>
+      <li><span class="ck">▸</span><span>Fans and stores answered in seconds, day or night.</span></li>
+      <li><span class="ck">▸</span><span>Follow up that never forgets a name.</span></li>
+      <li><span class="ck">▸</span><span>Product selling around the clock, on this page and on the store it links to.</span></li>
+    </ul>
+    <p style="margin-top:14px;font-size:15px;color:#e8e9eb;">We consult on automating the bottlenecks in a business, with systems built custom for how the team actually works. What is for sale here is results, not technology.</p>
+
+    <div class="vblock">
+      <h3>Why we built it before asking</h3>
+      <p>We open conversations with results. This board, this host, and these doors were built and proven live before any pitch was sent. Talk is cheap. Results speak.</p>
+    </div>
+
+    <div class="vblock">
+      <h3>When to move: today</h3>
+      <p>Submissions for 2027 are open right now and the board fills in real time. Twenty minutes with Don settles how this runs for Rap Snacks from here. Call Michelle and she books it.</p>
+      <a class="callbtn" href="tel:+13026183977">Call Michelle — (302) 618-3977</a>
+    </div>
+  </section>
+
+  <!-- 8. THE FILM -->
+  <section class="card film">
+    <h2>See it <span>in action</span></h2>
+    <p class="cp">The film: the problems above, the fixes running, and what the system does for the brand.</p>
+    <video controls preload="metadata" playsinline src="https://film.suddenimpactagency.io/rap-snacks-results-video.mp4"></video>
+  </section>
+
+  <!-- 9. STORE DOOR STRIP -->
+  <div class="biz"><strong>Own a store? Stock Rap Snacks.</strong> Tell Maya you run a store, or use the business option on the main page form, and your inquiry lands in the team's system with a reference number, ready for a sales conversation. <a href="/#form">Open the store door</a></div>
+
+  <!-- 10. FOOTER -->
+  <footer>
+    <img src="sia-logo-main.png" alt="Sudden Impact Agency logo">
+    <div class="run">Running live now by Sudden Impact Agency.</div>
+    <div style="margin-top:6px;">Working sample built for Rap Snacks by Sudden Impact Agency. This is a demonstration page, not an official Rap Snacks website.</div>
+    <div class="call">Want a system like this answering for your business? Call Michelle at <a href="tel:+13026183977">(302) 618-3977</a></div>
+  </footer>
+
+</div>
+
+<script src="https://unpkg.com/@anam-ai/agent-widget"></script>
+<script>
+  function esc(v){
+    return String(v == null ? '' : v)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function renderBoard(data){
+    document.getElementById('stSubmissions').textContent = data.totals.submissions;
+    document.getElementById('stCities').textContent = data.totals.cities;
+    document.getElementById('stFans').textContent = data.totals.fans;
+    document.getElementById('stStores').textContent = data.totals.stores;
+    var when = new Date(data.updatedAt);
+    document.getElementById('updatedAt').textContent = 'last read ' + when.toLocaleTimeString();
+
+    var html = '';
+    data.groups.forEach(function(g){
+      html += '<div class="city"><div class="city-head"><span class="cn">' + esc(g.city) + '</span>'
+        + '<span class="cc">' + g.entries.length + (g.entries.length === 1 ? ' entry' : ' entries') + '</span></div>';
+      if(!g.entries.length){
+        html += '<p class="empty">' + (g.city === 'Everywhere else'
+          ? 'No entries from anywhere else yet. The door is open.'
+          : 'No entries from ' + esc(g.city) + ' yet. Be the first.') + '</p>';
+      } else {
+        g.entries.forEach(function(e, i){
+          html += '<div class="entry"><span class="rank">' + (i + 1) + '</span>'
+            + '<span class="who"><span class="stage">' + esc(e.stage) + '</span><br><span class="ct">' + esc(e.city) + '</span></span>'
+            + '<span class="score">' + e.score + '</span></div>';
+        });
+      }
+      html += '</div>';
+    });
+    document.getElementById('board').innerHTML = html;
+  }
+
+  function loadBoard(){
+    fetch('/api/board', { headers: { 'Accept': 'application/json' } })
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        if(data && data.ok){ renderBoard(data); }
+        else { document.getElementById('updatedAt').textContent = 'board is warming up, retrying…'; }
+      })
+      .catch(function(){
+        document.getElementById('updatedAt').textContent = 'reconnecting…';
+      });
+  }
+  loadBoard();
+  setInterval(loadBoard, 30000);
+
+  document.getElementById('intake').addEventListener('submit', function(e){
+    e.preventDefault();
+    var f = e.target, v = function(n){ return (f.elements[n] && f.elements[n].value || '').trim(); };
+    var smsConsent = !!(f.elements['sms_consent'] && f.elements['sms_consent'].checked);
+    var lines = [], missing = [];
+    function req(label, val){ if(!val){ missing.push(label); } lines.push(label + ': ' + (val || '-')); }
+    lines.push('TYPE: Artist submission');
+    req('Stage name', v('stage_name')); req('Real name', v('real_name'));
+    req('City', v('city')); req('Phone', v('phone')); req('Email', v('email'));
+    lines.push('Instagram: ' + (v('ig_handle') || '-') + ' (' + (v('ig_followers') || '0') + ' followers)');
+    lines.push('TikTok: ' + (v('tt_handle') || '-') + ' (' + (v('tt_followers') || '0') + ' followers)');
+    lines.push('Other socials: ' + (v('other_socials') || '-'));
+    req('Music links', v('music_links')); req('Why you', v('why_you'));
+    lines.push('Text updates: ' + (smsConsent ? 'yes' : 'no'));
+    if(missing.length){
+      alert('A few required pieces are missing: ' + missing.join(', ') + '. Maya would not let that slide either. Fill them in and send again.');
+      return;
+    }
+    var digits = v('phone').replace(/\D/g, '');
+    var localRef = 'RSN-' + (digits.slice(-6) || Math.floor(100000 + Math.random()*900000));
+    var body = lines.join('\n');
+    var submitBtn = document.getElementById('submitBtn');
+    var confirmBox = document.getElementById('confirm');
+    var mailtoBtn = document.getElementById('mailtoBtn');
+
+    function showConfirm(ref, inSystem){
+      try { localStorage.setItem('rsn_' + ref, body); } catch(err){}
+      document.getElementById('refCode').textContent = ref;
+      document.getElementById('summary').textContent = body + '\n\nReference: ' + ref;
+      if(inSystem){
+        document.getElementById('confirmTail').textContent = 'The team has it in their system now and you are headed for the board above. Nothing else to do. If it fits, the team reaches out on the contact info you gave.';
+        mailtoBtn.style.display = 'none';
+      } else {
+        document.getElementById('confirmTail').textContent = 'One last step: tap the button below to send it to the team from your email. If it fits, the team reaches out on the contact info you gave.';
+        mailtoBtn.style.display = '';
+        mailtoBtn.href = 'mailto:don@suddenimpactagency.io?subject=' + encodeURIComponent('Rap Snacks demo submission ' + ref) + '&body=' + encodeURIComponent(body + '\n\nReference: ' + ref);
+      }
+      confirmBox.style.display = 'block';
+      confirmBox.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+
+    var payload = { type: 'artist' };
+    ['stage_name','real_name','city','phone','email','ig_handle','ig_followers','tt_handle','tt_followers','other_socials','music_links','why_you']
+      .forEach(function(n){ payload[n] = v(n); });
+    payload.sms_consent = smsConsent;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+    fetch('/api/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function(r){
+      return r.json().catch(function(){ return { ok:false }; });
+    }).then(function(data){
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send my submission';
+      if(data && data.ok && data.ref){
+        showConfirm(data.ref, true);
+        loadBoard();
+      } else {
+        showConfirm(localRef, false);
+      }
+    }).catch(function(){
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send my submission';
+      showConfirm(localRef, false);
+    });
+  });
+</script>
+</body>
+</html>
